@@ -97,6 +97,10 @@
         "order": {
           "type": "integer",
           "description": "Order value for special event sequencing (e.g., -1 for early execution)"
+        },
+        "archetype": {
+          "type": "string",
+          "description": "Blueprint archetype this event was authored as (lowercase id from the archetype catalog)"
         }
       },
       "additionalProperties": false

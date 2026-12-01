@@ -81,7 +81,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} grabs some {food_any} while {1} gets a paperclip.",
+        "msg": "{0} grabs a bit of {food_any} while {1} gets a paperclip.",
         "tributes": 2
       },
       {
@@ -1821,7 +1821,7 @@
           "tributes": 3
         },
         {
-          "msg": "{0} discovers the horror fears the light from the fridge door.",
+          "msg": "{0} discovers that the horror fears the light from the fridge door.",
           "tributes": 1
         },
         {
@@ -2529,7 +2529,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} discovers {food_good} that hasn't expired yet.",
+        "msg": "{0} discovers {food_good} and checks the date. Still edible.",
         "tributes": 1
       },
       {
@@ -2629,7 +2629,7 @@
         "tributes": 2
       },
       {
-        "msg": "{0} and {1} have a silent standoff that ends in a truce",
+        "msg": "{0} and {1} have a silent standoff that ends in a truce.",
         "tributes": 2
       },
       {

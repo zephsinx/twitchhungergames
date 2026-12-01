@@ -45,7 +45,7 @@ function getDecayedWeight(
   const mostRecentPhase = Math.max(...usagePhases);
   const phasesSinceLastUse = currentPhaseNumber - mostRecentPhase;
 
-  const decayFactor = Math.min(1.0, 0.1 + phasesSinceLastUse * 0.3);
+  const decayFactor = Math.min(1.0, 0.05 + phasesSinceLastUse * 0.08);
 
   if (usagePhases.length > 0) {
     const cutoffPhase = currentPhaseNumber - 10;
