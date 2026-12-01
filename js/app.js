@@ -438,6 +438,7 @@ function initializeData() {
   updateHeaderForGameState();
 
   updateJoinPrompt();
+  updatePlayerCount();
   if (!window.isConnected && !window.gameStarted) {
     joinPrompt.style.display = "block";
   }
@@ -545,11 +546,13 @@ if (themeSelector) {
             deathEventsHeader.textContent =
               window.themeConfig.messages.deathEventsHeader;
           }
+          updatePlayerCount();
         } catch (err) {
           themeSelector.value = previousTheme;
           if (window.switchTheme) {
             await window.switchTheme(previousTheme);
           }
+          updatePlayerCount();
           alert(`Failed to load theme data: ${err.message}`);
         }
       }
@@ -599,6 +602,7 @@ function connect(ch) {
   statusElement.textContent = "";
   gameStarted = false;
   window.gameStarted = false;
+  updatePlayerCount();
   joinPrompt.style.display = "none";
   updateConnectButton();
 
@@ -793,6 +797,23 @@ function updateJoinPrompt() {
 }
 
 window.updateJoinPrompt = updateJoinPrompt;
+
+function updatePlayerCount() {
+  const el = document.getElementById("playerCount");
+  if (!el) return;
+
+  const count = window.players ? window.players.size : 0;
+  const terminology = window.themeConfig?.terminology || {};
+  const noun =
+    count === 1
+      ? terminology.playerSingular || "player"
+      : terminology.playerPlural || "players";
+
+  el.textContent = `${count} ${noun} joined`;
+  el.hidden = window.gameStarted === true;
+}
+
+window.updatePlayerCount = updatePlayerCount;
 
 function updateHeaderForGameState() {
   const isGameStarted = window.gameStarted === true;
@@ -1169,6 +1190,7 @@ btnStart.addEventListener("click", () => {
   btnStart.style.display = "none";
   btnDebug.style.display = "none";
   procCont.style.display = "block";
+  updatePlayerCount();
   window.nextPhase();
 });
 
@@ -1188,6 +1210,7 @@ btnDebug.addEventListener("click", () => {
     );
     btnStart.disabled = false;
   }
+  updatePlayerCount();
 });
 
 btnProc.addEventListener("click", () => {

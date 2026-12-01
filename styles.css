@@ -374,6 +374,11 @@ select:focus:not(:focus-visible) {
   display: none;
 }
 
+#playerCount {
+  text-align: center;
+  margin: 0.2em 0 0.6em;
+}
+
 #dayDisplay {
   text-align: center;
   font-size: 3.5em;

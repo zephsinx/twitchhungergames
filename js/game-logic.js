@@ -909,6 +909,9 @@ function backToJoin(samePlayers) {
   if (typeof window.updateHeaderForGameState === "function") {
     window.updateHeaderForGameState();
   }
+  if (typeof window.updatePlayerCount === "function") {
+    window.updatePlayerCount();
+  }
 }
 
 window.getStepType = getStepType;
