@@ -1214,6 +1214,15 @@ btnDebug.addEventListener("click", () => {
 });
 
 btnProc.addEventListener("click", () => {
+  const unrevealed = document.querySelectorAll(
+    "#eventLog .event:not(.revealed)"
+  );
+  const n = unrevealed.length;
+  const noun = n === 1 ? "event is" : "events are";
+  const pronoun = n === 1 ? "it" : "them";
+  if (n > 0 && !confirm(`${n} ${noun} still unrevealed. Skip ${pronoun}?`)) {
+    return;
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
   window.nextPhase();
 });
