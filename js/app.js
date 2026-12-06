@@ -1306,7 +1306,22 @@ if (btnSettings) {
     toggleSettingsDropdown();
   });
 }
-closeOverlay.addEventListener("click", () => (overlay.style.display = "none"));
+function closeLeaderboard() {
+  overlay.style.display = "none";
+}
+
+closeOverlay.addEventListener("click", closeLeaderboard);
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay) {
+    closeLeaderboard();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && overlay.style.display === "flex") {
+    closeLeaderboard();
+    btnLeaderboard.focus();
+  }
+});
 if (btnClearLeaderboard) {
   btnClearLeaderboard.addEventListener("click", () => {
     if (typeof window.clearLeaderboard === "function") {
