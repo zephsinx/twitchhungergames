@@ -1,4 +1,7 @@
 const RENDER_DELAY = 10;
+const BLOODBATH_PHASE_WEIGHT_MULTIPLIER = 5.25;
+const FINALE_THRESHOLD = 4;
+const FINALE_FLOOR = 2;
 
 if (window.currentPhaseNumber === undefined) {
   window.currentPhaseNumber = 0;
@@ -8,6 +11,29 @@ if (window.eventsUsedThisPhase === undefined) {
 }
 if (window.recentEventUsage === undefined) {
   window.recentEventUsage = {};
+}
+
+function hasKiller(event) {
+  return Array.isArray(event.killer) && event.killer.length > 0;
+}
+
+function getFinalePhaseData(eventsData) {
+  return (
+    eventsData.finale || {
+      title: "The Finale",
+      description: "Only a few remain. Nowhere left to hide.",
+      color: "#ff4444",
+      nonfatal: [],
+      fatal: [],
+    }
+  );
+}
+
+function getFallbackFinalePool(eventsData, fatal) {
+  const key = fatal ? "fatal" : "nonfatal";
+  return [eventsData.day, eventsData.night, eventsData.generic].flatMap(
+    (src) => src?.[key] || []
+  );
 }
 
 function sleep(ms) {
@@ -188,6 +214,15 @@ async function runPhase(type) {
       ? window.ensureContrast(eventColor, "#121212", 3.0)
       : eventColor;
     await runEvents(ev);
+  } else if (step === "finale") {
+    const ev = getFinalePhaseData(eventsData);
+    phaseDesc.textContent = ev.description || "";
+    dayDisplay.textContent = ev.title.replace("{0}", currentDay);
+    const eventColor = ev.color || "#ff4444";
+    dayDisplay.style.color = window.ensureContrast
+      ? window.ensureContrast(eventColor, "#121212", 3.0)
+      : eventColor;
+    await runFinaleEvents(ev);
   } else {
     const ev = eventsData[step];
     phaseDesc.textContent = ev.description || "";
@@ -211,24 +246,228 @@ async function runPhase(type) {
     killedThisDay.length === 0 ? (window.consecutiveNoDeaths || 0) + 1 : 0;
 }
 
-async function runEvents(evObj) {
-  const participants = window.participants || [];
-  const eventsData = window.eventsData;
+function selectWeightedAction(
+  pool,
+  {
+    phasePoolSet = null,
+    isBloodbathEvent = false,
+    allowReuseFallback = false,
+  } = {}
+) {
+  const currentPhaseNumber = window.currentPhaseNumber || 0;
+
+  const applyWeights = (allowSamePhaseReuse) => {
+    let total = 0;
+    pool.forEach((action) => {
+      let baseWeight = action.weight !== undefined ? action.weight : 1;
+      if (isBloodbathEvent && phasePoolSet?.has(action)) {
+        baseWeight *= BLOODBATH_PHASE_WEIGHT_MULTIPLIER;
+      }
+      const decayedWeight = getDecayedWeight(
+        action,
+        baseWeight,
+        currentPhaseNumber,
+        allowSamePhaseReuse
+      );
+      action._effectiveWeight = decayedWeight <= 0 ? 0 : decayedWeight;
+      total += action._effectiveWeight;
+    });
+    return total;
+  };
+
+  let totalWeight = applyWeights(false);
+  if (totalWeight <= 0 && allowReuseFallback) {
+    totalWeight = applyWeights(true);
+  }
+
+  if (totalWeight <= 0) {
+    console.error("All events have zero or negative weight");
+    return null;
+  }
+
+  const random = Math.random() * totalWeight;
+  let cumulative = 0;
+  let action = null;
+
+  for (const candidate of pool) {
+    cumulative += candidate._effectiveWeight;
+    if (random <= cumulative) {
+      action = candidate;
+      break;
+    }
+  }
+
+  if (!action) {
+    action = pool[0];
+  }
+
+  if (action && action.msg) {
+    const normalizedMsg = normalizeEventMessage(action.msg);
+
+    if (!window.eventsUsedThisPhase) {
+      window.eventsUsedThisPhase = new Set();
+    }
+    window.eventsUsedThisPhase.add(normalizedMsg);
+
+    if (!window.recentEventUsage) {
+      window.recentEventUsage = {};
+    }
+    if (!window.recentEventUsage[normalizedMsg]) {
+      window.recentEventUsage[normalizedMsg] = [];
+    }
+    if (!window.recentEventUsage[normalizedMsg].includes(currentPhaseNumber)) {
+      window.recentEventUsage[normalizedMsg].push(currentPhaseNumber);
+    }
+  }
+
+  pool.forEach((a) => {
+    if (a._effectiveWeight !== undefined) {
+      delete a._effectiveWeight;
+    }
+  });
+
+  return action;
+}
+
+function buildEventMessage(action, pick) {
   const itemsData = window.itemsData;
   const materialsData = window.materialsData;
   const currentDay = window.currentDay || 1;
-  const stage = window.stage || 0;
-  const consecutiveNoDeaths = window.consecutiveNoDeaths || 0;
   const eventHandlersLoaded = window.eventHandlersLoaded || false;
   const polymorphedPlayers = window.polymorphedPlayers || new Map();
-  const globalStats = window.globalStats || {};
-  const killedThisDay = window.killedThisDay || [];
-  const eliminationOrder = window.eliminationOrder || [];
-  const deathEventsLog = window.deathEventsLog || [];
-  const eventLog = document.getElementById("eventLog");
+
+  let txt = action.msg;
+  for (let i = 0; i < pick.length; i++) {
+    const displayName = window.getDisplayName(pick[i].username);
+    txt = txt.replace(new RegExp(`\\{${i}\\}`, "g"), displayName);
+  }
+
+  const killsCount = Array.isArray(action.killed) ? action.killed.length : 0;
+
+  if (
+    action.customHandler &&
+    eventHandlersLoaded &&
+    window.eventHandlers &&
+    window.eventHandlers[action.customHandler] &&
+    typeof window.eventHandlers[action.customHandler].execute === "function"
+  ) {
+    window.eventHandlers[action.customHandler].execute(
+      {
+        picks: pick,
+        currentRound: currentDay,
+      },
+      { polymorphedPlayers }
+    );
+  }
+
+  const types =
+    (window.themeConfig && window.themeConfig.itemCategories) ||
+    Object.keys(itemsData).concat(Object.keys(materialsData));
+
+  const prefixGroups = new Map();
+  types.forEach((cat) => {
+    const underscoreIndex = cat.indexOf("_");
+    if (underscoreIndex > 0) {
+      const prefix = cat.substring(0, underscoreIndex + 1);
+      if (!prefixGroups.has(prefix)) {
+        prefixGroups.set(prefix, []);
+      }
+      prefixGroups.get(prefix).push(cat);
+    }
+  });
+
+  const dynamicAnyCategories = [];
+  prefixGroups.forEach((categories, prefix) => {
+    if (categories.length > 1) {
+      const prefixName = prefix.slice(0, -1);
+      dynamicAnyCategories.push(`${prefixName}_any`);
+    }
+  });
+
+  const specialAnyCategories = ["item_any", "material_any"];
+
+  [...types, ...specialAnyCategories, ...dynamicAnyCategories].forEach(
+    (cat) => {
+      const placeholder = `{${cat}}`;
+      let list;
+
+      if (cat === "item_any") {
+        list = types.flatMap((c) => itemsData[c] || []);
+      } else if (cat === "material_any") {
+        list = types.flatMap((c) => materialsData[c] || []);
+      } else if (cat === "weapon_any") {
+        list = types
+          .flatMap((c) => itemsData[c] || [])
+          .filter((w) => w.max_kills >= killsCount);
+      } else if (cat.endsWith("_any")) {
+        const prefix = cat.slice(0, -4) + "_";
+        const prefixCategories = types.filter((c) => c.startsWith(prefix));
+
+        const hasItems = prefixCategories.some(
+          (c) => itemsData[c] && itemsData[c].length > 0
+        );
+        const hasMaterials = prefixCategories.some(
+          (c) => materialsData[c] && materialsData[c].length > 0
+        );
+
+        if (hasItems) {
+          list = prefixCategories
+            .flatMap((c) => itemsData[c] || [])
+            .filter((w) => w.max_kills >= killsCount);
+        } else if (hasMaterials) {
+          list = prefixCategories.flatMap((c) => materialsData[c] || []);
+        } else {
+          list = [];
+        }
+      } else if (cat.startsWith("weapon_")) {
+        list = (itemsData[cat] || []).filter((w) => w.max_kills >= killsCount);
+      } else if (Object.prototype.hasOwnProperty.call(materialsData, cat)) {
+        list = materialsData[cat] || [];
+      } else {
+        list = itemsData[cat] || [];
+      }
+
+      if (txt.includes(placeholder)) {
+        const candidates = list;
+        const picked =
+          candidates[Math.floor(Math.random() * candidates.length)];
+        const chosen = candidates.length
+          ? picked.name !== undefined
+            ? picked.name
+            : picked
+          : placeholder;
+        const safeChosen = window.escapeHtml(String(chosen));
+        txt = txt.replace(
+          new RegExp(window.escapeRegExp(placeholder), "g"),
+          safeChosen
+        );
+      }
+    }
+  );
+
+  return {
+    picks: pick,
+    text: txt,
+    killed: action.killed || [],
+    killer: action.killer || [],
+    hidden: action.hidden === true,
+  };
+}
+
+async function runEvents(evObj) {
+  const participants = window.participants || [];
+  const eventsData = window.eventsData;
+  const stage = window.stage || 0;
+  const consecutiveNoDeaths = window.consecutiveNoDeaths || 0;
 
   const aliveSet = new Set(participants.filter((p) => p.alive));
   let projectedAlive = aliveSet.size;
+  const minSurvivors = Math.min(FINALE_FLOOR, aliveSet.size);
+  const currentPhaseType = window.currentPhaseType || "";
+  const isBloodbathEvent = currentPhaseType === "bloodbath";
+  const isExclusiveSpecial =
+    currentPhaseType === "arena" || currentPhaseType === "feast";
+
   const base = Math.floor(Math.random() * 3) + 1.25;
   const factor =
     base +
@@ -238,20 +477,18 @@ async function runEvents(evObj) {
   const msgs = [];
 
   const genericEvents = eventsData.generic || { nonfatal: [], fatal: [] };
-  const currentPhaseType = window.currentPhaseType || "";
-  const isBloodbathEvent = currentPhaseType === "bloodbath";
-  const isExclusiveSpecial =
-    currentPhaseType === "arena" || currentPhaseType === "feast";
-  const BLOODBATH_PHASE_WEIGHT_MULTIPLIER = 5.25;
 
   const buildPool = (fatal) => {
     const phasePool = (fatal ? evObj.fatal : evObj.nonfatal) || [];
     const genericPool =
       (fatal ? genericEvents.fatal : genericEvents.nonfatal) || [];
     const phasePoolSet = new Set(phasePool);
-    const fits = (a) =>
-      a.tributes <= aliveSet.size &&
-      projectedAlive - (Array.isArray(a.killed) ? a.killed.length : 0) >= 1;
+    const fits = (a) => {
+      const kills = Array.isArray(a.killed) ? a.killed.length : 0;
+      return (
+        a.tributes <= aliveSet.size && projectedAlive - kills >= minSurvivors
+      );
+    };
     let usingPhaseOnly = false;
     let pool;
     if (isExclusiveSpecial) {
@@ -269,87 +506,20 @@ async function runEvents(evObj) {
 
   while (aliveSet.size > 0) {
     const roll = Math.floor(Math.random() * 11);
-    const useFatal = roll < factor && projectedAlive > 1;
+    const useFatal = roll < factor && projectedAlive > minSurvivors;
     let { pool, phasePoolSet, usingPhaseOnly } = buildPool(useFatal);
     if (!pool.length && useFatal) {
       ({ pool, phasePoolSet, usingPhaseOnly } = buildPool(false));
     }
     if (!pool.length) break;
 
-    const currentPhaseNumber = window.currentPhaseNumber || 0;
-
-    const applyWeights = (allowSamePhaseReuse) => {
-      let total = 0;
-      pool.forEach((action) => {
-        let baseWeight = action.weight !== undefined ? action.weight : 1;
-        if (phasePoolSet.has(action) && isBloodbathEvent) {
-          baseWeight *= BLOODBATH_PHASE_WEIGHT_MULTIPLIER;
-        }
-        const decayedWeight = getDecayedWeight(
-          action,
-          baseWeight,
-          currentPhaseNumber,
-          allowSamePhaseReuse
-        );
-        action._effectiveWeight = decayedWeight <= 0 ? 0 : decayedWeight;
-        total += action._effectiveWeight;
-      });
-      return total;
-    };
-
-    let totalWeight = applyWeights(false);
-    if (totalWeight <= 0 && usingPhaseOnly) {
-      totalWeight = applyWeights(true);
-    }
-
-    if (totalWeight <= 0) {
-      console.error("All events have zero or negative weight");
-      break;
-    }
-
-    const random = Math.random() * totalWeight;
-    let cumulative = 0;
-    let action = null;
-
-    for (const candidate of pool) {
-      cumulative += candidate._effectiveWeight;
-      if (random <= cumulative) {
-        action = candidate;
-        break;
-      }
-    }
-
-    if (!action) {
-      action = pool[0];
-    }
-
-    if (action && action.msg) {
-      const normalizedMsg = normalizeEventMessage(action.msg);
-      const currentPhaseNumber = window.currentPhaseNumber || 0;
-
-      if (!window.eventsUsedThisPhase) {
-        window.eventsUsedThisPhase = new Set();
-      }
-      window.eventsUsedThisPhase.add(normalizedMsg);
-
-      if (!window.recentEventUsage) {
-        window.recentEventUsage = {};
-      }
-      if (!window.recentEventUsage[normalizedMsg]) {
-        window.recentEventUsage[normalizedMsg] = [];
-      }
-      if (
-        !window.recentEventUsage[normalizedMsg].includes(currentPhaseNumber)
-      ) {
-        window.recentEventUsage[normalizedMsg].push(currentPhaseNumber);
-      }
-    }
-
-    pool.forEach((a) => {
-      if (a._effectiveWeight !== undefined) {
-        delete a._effectiveWeight;
-      }
+    const action = selectWeightedAction(pool, {
+      phasePoolSet,
+      isBloodbathEvent,
+      allowReuseFallback: usingPhaseOnly,
     });
+    if (!action) break;
+
     const pick = [];
     const avail = Array.from(aliveSet);
     for (let i = 0; i < action.tributes; i++) {
@@ -358,125 +528,91 @@ async function runEvents(evObj) {
       aliveSet.delete(pick[pick.length - 1]);
     }
 
-    let txt = action.msg;
-    for (let i = 0; i < pick.length; i++) {
-      const displayName = window.getDisplayName(pick[i].username);
-      txt = txt.replace(new RegExp(`\\{${i}\\}`, "g"), displayName);
-    }
-
     const killsCount = Array.isArray(action.killed) ? action.killed.length : 0;
-
-    if (
-      action.customHandler &&
-      eventHandlersLoaded &&
-      window.eventHandlers &&
-      window.eventHandlers[action.customHandler] &&
-      typeof window.eventHandlers[action.customHandler].execute === "function"
-    ) {
-      window.eventHandlers[action.customHandler].execute(
-        {
-          picks: pick,
-          currentRound: currentDay,
-        },
-        { polymorphedPlayers }
-      );
-    }
-    const types =
-      (window.themeConfig && window.themeConfig.itemCategories) ||
-      Object.keys(itemsData).concat(Object.keys(materialsData));
-
-    const prefixGroups = new Map();
-    types.forEach((cat) => {
-      const underscoreIndex = cat.indexOf("_");
-      if (underscoreIndex > 0) {
-        const prefix = cat.substring(0, underscoreIndex + 1);
-        if (!prefixGroups.has(prefix)) {
-          prefixGroups.set(prefix, []);
-        }
-        prefixGroups.get(prefix).push(cat);
-      }
-    });
-
-    const dynamicAnyCategories = [];
-    prefixGroups.forEach((categories, prefix) => {
-      if (categories.length > 1) {
-        const prefixName = prefix.slice(0, -1);
-        dynamicAnyCategories.push(`${prefixName}_any`);
-      }
-    });
-
-    const specialAnyCategories = ["item_any", "material_any"];
-
-    [...types, ...specialAnyCategories, ...dynamicAnyCategories].forEach(
-      (cat) => {
-        let placeholder = `{${cat}}`;
-        let list;
-
-        if (cat === "item_any") {
-          list = types.flatMap((c) => itemsData[c] || []);
-        } else if (cat === "material_any") {
-          list = types.flatMap((c) => materialsData[c] || []);
-        } else if (cat === "weapon_any") {
-          list = types
-            .flatMap((c) => itemsData[c] || [])
-            .filter((w) => w.max_kills >= killsCount);
-        } else if (cat.endsWith("_any")) {
-          const prefix = cat.slice(0, -4) + "_";
-          const prefixCategories = types.filter((c) => c.startsWith(prefix));
-
-          const hasItems = prefixCategories.some(
-            (c) => itemsData[c] && itemsData[c].length > 0
-          );
-          const hasMaterials = prefixCategories.some(
-            (c) => materialsData[c] && materialsData[c].length > 0
-          );
-
-          if (hasItems) {
-            list = prefixCategories
-              .flatMap((c) => itemsData[c] || [])
-              .filter((w) => w.max_kills >= killsCount);
-          } else if (hasMaterials) {
-            list = prefixCategories.flatMap((c) => materialsData[c] || []);
-          } else {
-            list = [];
-          }
-        } else if (cat.startsWith("weapon_")) {
-          list = (itemsData[cat] || []).filter(
-            (w) => w.max_kills >= killsCount
-          );
-        } else if (Object.prototype.hasOwnProperty.call(materialsData, cat)) {
-          list = materialsData[cat] || [];
-        } else {
-          list = itemsData[cat] || [];
-        }
-
-        if (txt.includes(placeholder)) {
-          const candidates = list;
-          const pick =
-            candidates[Math.floor(Math.random() * candidates.length)];
-          const chosen = candidates.length
-            ? pick.name !== undefined
-              ? pick.name
-              : pick
-            : placeholder;
-          const safeChosen = window.escapeHtml(String(chosen));
-          txt = txt.replace(
-            new RegExp(window.escapeRegExp(placeholder), "g"),
-            safeChosen
-          );
-        }
-      }
-    );
-
-    msgs.push({
-      picks: pick,
-      text: txt,
-      killed: action.killed || [],
-      killer: action.killer || [],
-      hidden: action.hidden === true,
-    });
+    msgs.push(buildEventMessage(action, pick));
     projectedAlive -= killsCount;
   }
+
+  await applyAndRenderMessages(msgs);
+}
+
+async function runFinaleEvents(evObj) {
+  const participants = window.participants || [];
+  const eventsData = window.eventsData;
+  let remaining = participants.filter((p) => p.alive);
+  if (remaining.length < 2) return;
+
+  const samplePlayers = (list, count) => {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, count);
+  };
+
+  const getFinalePool = (fatal, minSurvivorsAfter) => {
+    const fits = (a) => {
+      if (a.hidden === true || a.tributes < 2 || a.tributes > remaining.length) {
+        return false;
+      }
+      if (!fatal) return true;
+      const kills = Array.isArray(a.killed) ? a.killed.length : 0;
+      return (
+        kills > 0 &&
+        hasKiller(a) &&
+        remaining.length - kills >= minSurvivorsAfter
+      );
+    };
+    const primary = ((fatal ? evObj.fatal : evObj.nonfatal) || []).filter(fits);
+    return primary.length
+      ? primary
+      : getFallbackFinalePool(eventsData, fatal).filter(fits);
+  };
+
+  const msgs = [];
+  const queueBeat = (fatal, minSurvivorsAfter = FINALE_FLOOR) => {
+    const pool = getFinalePool(fatal, minSurvivorsAfter);
+    if (!pool.length) return false;
+    const action = selectWeightedAction(pool, { allowReuseFallback: true });
+    if (!action) return false;
+    const pick = samplePlayers(remaining, action.tributes);
+    msgs.push(buildEventMessage(action, pick));
+    if (fatal) {
+      const killedSet = new Set(action.killed.map((idx) => pick[idx]));
+      remaining = remaining.filter((p) => !killedSet.has(p));
+    }
+    return true;
+  };
+
+  if (remaining.length > FINALE_FLOOR) {
+    queueBeat(false);
+    while (remaining.length > FINALE_FLOOR) {
+      if (!queueBeat(true)) break;
+      if (remaining.length > FINALE_FLOOR && Math.random() < 0.5) {
+        queueBeat(false);
+      }
+    }
+  }
+
+  if (remaining.length === FINALE_FLOOR) {
+    const clashBeats = msgs.length < 3 && Math.random() < 0.5 ? 2 : 1;
+    for (let i = 0; i < clashBeats; i++) {
+      if (!queueBeat(false)) break;
+    }
+    queueBeat(true, 1);
+  }
+
+  await applyAndRenderMessages(msgs);
+}
+
+async function applyAndRenderMessages(msgs) {
+  const currentDay = window.currentDay || 1;
+  const globalStats = window.globalStats || {};
+  const killedThisDay = window.killedThisDay || [];
+  const eliminationOrder = window.eliminationOrder || [];
+  const deathEventsLog = window.deathEventsLog || [];
+  const eventLog = document.getElementById("eventLog");
 
   for (const m of msgs) {
     if (m.killed.length) {
@@ -827,10 +963,22 @@ async function nextPhase() {
   const currentDay = window.currentDay || 1;
   const stage = window.stage || 0;
 
-  if (participants.filter((p) => p.alive).length <= 1) {
+  const aliveCount = participants.filter((p) => p.alive).length;
+  if (aliveCount <= 1) {
     window.showWinner();
     return;
   }
+
+  if (stage !== 0 && aliveCount <= FINALE_THRESHOLD) {
+    if (killedThisDay.length > 0) {
+      window.showFallen(currentDay);
+      window.stage = 3;
+      return;
+    }
+    await runPhase("finale");
+    return;
+  }
+
   switch (stage) {
     case 0:
       await runPhase("bloodbath");
@@ -908,6 +1056,9 @@ function backToJoin(samePlayers) {
 
   if (typeof window.updateHeaderForGameState === "function") {
     window.updateHeaderForGameState();
+  }
+  if (typeof window.updatePlayerCount === "function") {
+    window.updatePlayerCount();
   }
 }
 

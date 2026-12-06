@@ -37,6 +37,9 @@
       },
       "minItems": 1
     },
+    "finale": {
+      "$ref": "#/$defs/phaseObject"
+    },
     "generic": {
       "$ref": "#/$defs/genericEventsObject"
     }

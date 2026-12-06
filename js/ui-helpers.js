@@ -743,6 +743,9 @@ function addPlayer(u, c) {
     players.delete(u);
     cont.remove();
     btnStart.disabled = players.size === 0;
+    if (typeof window.updatePlayerCount === "function") {
+      window.updatePlayerCount();
+    }
   });
   const img = document.createElement("img");
   img.alt = `${u} avatar`;
@@ -790,6 +793,9 @@ function addPlayer(u, c) {
   nmC.append(sp);
   cont.append(btn, imgTooltipContainer, nmC);
   playersGrid.appendChild(cont);
+  if (typeof window.updatePlayerCount === "function") {
+    window.updatePlayerCount();
+  }
 }
 
 function addFakePlayer(u, c) {
@@ -821,6 +827,9 @@ function addFakePlayer(u, c) {
     players.delete(u);
     cont.remove();
     btnStart.disabled = players.size === 0;
+    if (typeof window.updatePlayerCount === "function") {
+      window.updatePlayerCount();
+    }
   });
   const img = document.createElement("img");
   img.alt = `${u} avatar`;
