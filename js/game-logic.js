@@ -114,30 +114,45 @@ function getStepType(isDay) {
   return isDay ? "day" : "night";
 }
 
+function markEventRevealed(evEl) {
+  evEl.classList.add("revealed");
+  const killed = JSON.parse(evEl.dataset.killedUsernames || "[]");
+  const eventParticipants = JSON.parse(
+    evEl.dataset.participantUsernames || "[]"
+  );
+
+  if (window.revealedDeaths) {
+    killed.forEach((username) => window.revealedDeaths.add(username));
+  }
+
+  if (window.revealedAlive) {
+    const aliveParticipants = eventParticipants.filter(
+      (u) => !killed.includes(u)
+    );
+    const currentPhaseNumber = window.currentPhaseNumber || 0;
+    aliveParticipants.forEach((username) =>
+      window.revealedAlive.set(username, currentPhaseNumber)
+    );
+  }
+
+  if (evEl.dataset.killerCounts) {
+    const killerCounts = JSON.parse(evEl.dataset.killerCounts);
+    const allParticipants = window.participants || [];
+    Object.entries(killerCounts).forEach(([username, count]) => {
+      const killer = allParticipants.find((p) => p.username === username);
+      if (killer) {
+        killer.revealedKills = (killer.revealedKills || 0) + count;
+      }
+    });
+  }
+}
+
 function revealAllUnrevealedEvents() {
   const eventLog = document.getElementById("eventLog");
   if (!eventLog) return;
 
   const unrevealedEvents = eventLog.querySelectorAll(".event:not(.revealed)");
-
-  unrevealedEvents.forEach((evEl) => {
-    const killed = JSON.parse(evEl.dataset.killedUsernames || "[]");
-    const participants = JSON.parse(evEl.dataset.participantUsernames || "[]");
-
-    if (window.revealedDeaths) {
-      killed.forEach((username) => window.revealedDeaths.add(username));
-    }
-
-    if (window.revealedAlive) {
-      const aliveParticipants = participants.filter((u) => !killed.includes(u));
-      const currentPhaseNumber = window.currentPhaseNumber || 0;
-      aliveParticipants.forEach((username) =>
-        window.revealedAlive.set(username, currentPhaseNumber)
-      );
-    }
-
-    evEl.classList.add("revealed");
-  });
+  unrevealedEvents.forEach((evEl) => markEventRevealed(evEl));
 }
 
 async function runPhase(type) {
@@ -147,10 +162,12 @@ async function runPhase(type) {
   const eventsData = window.eventsData;
   const currentDay = window.currentDay || 1;
 
+  revealAllUnrevealedEvents();
+
   window.currentPhaseNumber = (window.currentPhaseNumber || 0) + 1;
   window.eventsUsedThisPhase = new Set();
+  window.hiddenEventParticipants = new Set();
 
-  revealAllUnrevealedEvents();
   eventLog.innerHTML = "";
   let step = type;
   if (type === "day" || type === "night") {
@@ -669,6 +686,14 @@ async function applyAndRenderMessages(msgs) {
     }
     if (m.hidden) {
       // Hidden events are automatically treated as revealed for leaderboard purposes
+      if (m.killed.length) {
+        m.killer.forEach((kr) => {
+          const kp = m.picks[kr];
+          if (kp) {
+            kp.revealedKills = (kp.revealedKills || 0) + m.killed.length;
+          }
+        });
+      }
       const killedUsernames = m.killed
         .map((idx) => m.picks[idx]?.username)
         .filter(Boolean);
@@ -904,6 +929,18 @@ async function applyAndRenderMessages(msgs) {
         .filter(Boolean);
       evEl.dataset.participantUsernames = JSON.stringify(participantUsernames);
 
+      if (m.killed.length && m.killer.length) {
+        const killerCounts = {};
+        m.killer.forEach((kr) => {
+          const username = m.picks[kr]?.username;
+          if (username) {
+            killerCounts[username] =
+              (killerCounts[username] || 0) + m.killed.length;
+          }
+        });
+        evEl.dataset.killerCounts = JSON.stringify(killerCounts);
+      }
+
       evEl.addEventListener("click", (e) => {
         if (!evEl.classList.contains("revealed")) {
           const next = eventLog.querySelector(".event:not(.revealed)");
@@ -916,23 +953,7 @@ async function applyAndRenderMessages(msgs) {
             next.classList.add("hint-next");
             return;
           }
-          evEl.classList.add("revealed");
-          const killed = JSON.parse(evEl.dataset.killedUsernames || "[]");
-          const participants = JSON.parse(
-            evEl.dataset.participantUsernames || "[]"
-          );
-          if (window.revealedDeaths) {
-            killed.forEach((username) => window.revealedDeaths.add(username));
-          }
-          if (window.revealedAlive) {
-            const aliveParticipants = participants.filter(
-              (u) => !killed.includes(u)
-            );
-            const currentPhaseNumber = window.currentPhaseNumber || 0;
-            aliveParticipants.forEach((username) =>
-              window.revealedAlive.set(username, currentPhaseNumber)
-            );
-          }
+          markEventRevealed(evEl);
           if (typeof window.renderLeaderboard === "function") {
             const leaderboardOverlay =
               document.getElementById("leaderboardOverlay");
@@ -1014,7 +1035,7 @@ function backToJoin(samePlayers) {
   const joinPrompt = document.getElementById("joinPrompt");
   const playersGrid = document.getElementById("playersGrid");
   const btnStart = document.getElementById("startButton");
-  const btnDebug = document.getElementById("debugButton");
+  const debugControls = document.getElementById("debugControls");
   const players = window.players;
   const polymorphedPlayers = window.polymorphedPlayers || new Map();
 
@@ -1029,7 +1050,7 @@ function backToJoin(samePlayers) {
   joinPrompt.style.display = "block";
   playersGrid.style.display = "grid";
   btnStart.style.display = "inline-block";
-  btnDebug.style.display = "inline-block";
+  debugControls.style.display = "flex";
   btnStart.disabled = !samePlayers && players.size === 0;
 
   if (!samePlayers) {
@@ -1067,4 +1088,5 @@ window.runPhase = runPhase;
 window.runEvents = runEvents;
 window.nextPhase = nextPhase;
 window.backToJoin = backToJoin;
+window.revealAllUnrevealedEvents = revealAllUnrevealedEvents;
 window.sleep = sleep;

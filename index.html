@@ -43,7 +43,10 @@
         <input type="checkbox" id="allowCustomUsernames">
         <span>Allow Custom Usernames</span>
       </label>
-      <button id="debugButton">Add Fake Players</button>
+      <div id="debugControls" class="debug-controls">
+        <button id="debugButton" type="button">Add Fake Players</button>
+        <input type="number" id="debugPlayerCount" min="1" max="500" value="50" aria-label="Number of test players to add">
+      </div>
       <button id="restartButton">Restart</button>
     </div>
     <script>
@@ -120,6 +123,16 @@
           <tbody></tbody>
         </table>
         <button id="clearLeaderboardButton">Clear Leaderboard</button>
+      </div>
+    </div>
+
+    <div id="confirmOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmModalMessage">
+      <div class="modal-content">
+        <p id="confirmModalMessage"></p>
+        <div class="modal-actions">
+          <button id="confirmCancelButton" type="button">Cancel</button>
+          <button id="confirmOkButton" type="button">Skip</button>
+        </div>
       </div>
     </div>
 

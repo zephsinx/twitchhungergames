@@ -187,6 +187,9 @@ function showFallen(day) {
   const killedThisDay = window.killedThisDay || [];
   const participants = window.participants || [];
 
+  if (typeof window.revealAllUnrevealedEvents === "function") {
+    window.revealAllUnrevealedEvents();
+  }
   if (window.revealedDeaths) {
     killedThisDay.forEach((username) => window.revealedDeaths.add(username));
   }
@@ -475,26 +478,21 @@ function renderLeaderboard() {
 
   let list;
 
+  const statusRank = { Alive: 0, Unknown: 1, Dead: 2 };
+
   if (isGameActive) {
     const participants = window.participants || [];
     const currentPhaseNumber = window.currentPhaseNumber || 0;
     const currentDay = window.currentDay || 1;
+    const isPostNightAdvance =
+      currentDay > 1 &&
+      window.stage === 1 &&
+      window.currentPhaseType !== "finale";
+    const unknownDaysSurvived = isPostNightAdvance
+      ? currentDay - 1
+      : currentDay;
 
-    const filteredParticipants = participants.filter((p) => {
-      if (p.alive) {
-        const lastRevealedPhase = window.revealedAlive?.get(p.username);
-        const isHidden = window.hiddenEventParticipants?.has(p.username);
-        return lastRevealedPhase === currentPhaseNumber || isHidden;
-      } else {
-        const deathPhase = p.deathPhaseNumber ?? 0;
-        return (
-          deathPhase < currentPhaseNumber ||
-          window.revealedDeaths?.has(p.username)
-        );
-      }
-    });
-
-    list = filteredParticipants.map((p) => {
+    list = participants.map((p) => {
       const username = p.username;
       const globalStat = globalStats[username] || {
         wins: 0,
@@ -503,16 +501,39 @@ function renderLeaderboard() {
         totalDays: 0,
         maxDays: 0,
       };
-      const daysSurvived = p.alive ? currentDay : p.deathDay || currentDay - 1;
+
+      let status;
+      if (p.alive) {
+        const lastRevealedPhase = window.revealedAlive?.get(username);
+        const isHidden = window.hiddenEventParticipants?.has(username);
+        status =
+          lastRevealedPhase === currentPhaseNumber || isHidden
+            ? "Alive"
+            : "Unknown";
+      } else {
+        const deathPhase = p.deathPhaseNumber ?? 0;
+        const isDeathRevealed =
+          deathPhase < currentPhaseNumber ||
+          window.revealedDeaths?.has(username);
+        status = isDeathRevealed ? "Dead" : "Unknown";
+      }
+
+      let daysSurvived;
+      if (status === "Alive") {
+        daysSurvived = currentDay;
+      } else if (status === "Dead") {
+        daysSurvived = p.deathDay || currentDay - 1;
+      } else {
+        daysSurvived = unknownDaysSurvived;
+      }
 
       return {
         username,
-        status: p.alive ? "Alive" : "Dead",
-        killsThisGame: p.kills || 0,
+        status,
+        killsThisGame: p.revealedKills || 0,
         killsAllTime: globalStat.kills,
         wins: globalStat.wins,
         daysSurvived,
-        isAlive: p.alive,
         participant: p,
       };
     });
@@ -538,8 +559,8 @@ function renderLeaderboard() {
         return leaderboardSort.asc ? comparison : -comparison;
       } else if (isGameActive) {
         if (key === "status") {
-          va = a.status === "Alive" ? 1 : 0;
-          vb = b.status === "Alive" ? 1 : 0;
+          va = statusRank[a.status];
+          vb = statusRank[b.status];
         } else if (key === "kills") {
           // During active game, "kills" means kills this game
           va = a.killsThisGame || 0;
@@ -560,8 +581,9 @@ function renderLeaderboard() {
   } else {
     if (isGameActive) {
       list.sort((a, b) => {
-        if (a.isAlive !== b.isAlive) {
-          return a.isAlive ? -1 : 1;
+        const rankDiff = statusRank[a.status] - statusRank[b.status];
+        if (rankDiff !== 0) {
+          return rankDiff;
         }
         return (b.killsThisGame || 0) - (a.killsThisGame || 0);
       });
@@ -590,6 +612,10 @@ function renderLeaderboard() {
       if (item.status === "Dead") {
         tdStatus.style.color = "#ef5350";
         tdStatus.style.fontWeight = "bold";
+        tr.style.opacity = "0.7";
+      } else if (item.status === "Unknown") {
+        tdStatus.style.color = "var(--text-secondary)";
+        tdStatus.style.fontStyle = "italic";
       }
       tr.appendChild(tdStatus);
 
@@ -604,10 +630,6 @@ function renderLeaderboard() {
       const tdDaysSurvived = document.createElement("td");
       tdDaysSurvived.textContent = `${item.daysSurvived || 0} days`;
       tr.appendChild(tdDaysSurvived);
-
-      if (!item.isAlive) {
-        tr.style.opacity = "0.7";
-      }
     } else {
       ["wins", "kills", "deaths", "maxDays", "totalDays"].forEach((k) => {
         const td = document.createElement("td");
