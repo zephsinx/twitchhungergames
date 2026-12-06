@@ -253,7 +253,9 @@ const chInput = document.getElementById("channelInput");
 const btnConnect = document.getElementById("connectButton");
 const statusElement = document.getElementById("status");
 const btnStart = document.getElementById("startButton");
+const debugControls = document.getElementById("debugControls");
 const btnDebug = document.getElementById("debugButton");
+const debugPlayerCountInput = document.getElementById("debugPlayerCount");
 const btnLeaderboard = document.getElementById("leaderboardButton");
 const btnRestart = document.getElementById("restartButton");
 const btnSettings = document.getElementById("settingsButton");
@@ -270,6 +272,10 @@ const overlay = document.getElementById("leaderboardOverlay");
 const closeOverlay = document.getElementById("closeOverlay");
 const btnClearLeaderboard = document.getElementById("clearLeaderboardButton");
 const lbHeaders = document.querySelectorAll("#leaderboardTable th");
+const confirmOverlay = document.getElementById("confirmOverlay");
+const confirmModalMessage = document.getElementById("confirmModalMessage");
+const confirmCancelButton = document.getElementById("confirmCancelButton");
+const confirmOkButton = document.getElementById("confirmOkButton");
 
 let eventHandlersLoaded = false;
 window.eventHandlersLoaded = eventHandlersLoaded;
@@ -822,7 +828,7 @@ function updateHeaderForGameState() {
   const chInputEl = document.getElementById("channelInput");
   const btnConnectEl = document.getElementById("connectButton");
   const btnRestartEl = document.getElementById("restartButton");
-  const btnDebugEl = document.getElementById("debugButton");
+  const debugControlsEl = document.getElementById("debugControls");
   const btnSettingsEl = document.getElementById("settingsButton");
   const useTwitchAvatarsLabel =
     document.getElementById("useTwitchAvatars")?.parentElement;
@@ -846,8 +852,8 @@ function updateHeaderForGameState() {
   if (lethalityControlEl) {
     lethalityControlEl.style.display = isGameStarted ? "none" : "flex";
   }
-  if (btnDebugEl) {
-    btnDebugEl.style.display = isGameStarted ? "none" : "inline-block";
+  if (debugControlsEl) {
+    debugControlsEl.style.display = isGameStarted ? "none" : "flex";
   }
   if (allowCustomUsernamesLabel) {
     allowCustomUsernamesLabel.style.display = isGameStarted ? "none" : "flex";
@@ -1143,6 +1149,7 @@ btnStart.addEventListener("click", () => {
           "https://static-cdn.jtvnw.net/jtv_user_pictures/xarth/default-user-profile_image-70x70.png",
         alive: true,
         kills: 0,
+        revealedKills: 0,
       };
     }
     const nameEl = el.querySelector(".name");
@@ -1155,6 +1162,7 @@ btnStart.addEventListener("click", () => {
         "https://static-cdn.jtvnw.net/jtv_user_pictures/xarth/default-user-profile_image-70x70.png",
       alive: true,
       kills: 0,
+      revealedKills: 0,
     };
   });
   eliminationOrder = [];
@@ -1188,14 +1196,23 @@ btnStart.addEventListener("click", () => {
 
   playersGrid.style.display = "none";
   btnStart.style.display = "none";
-  btnDebug.style.display = "none";
+  debugControls.style.display = "none";
   procCont.style.display = "block";
   updatePlayerCount();
   window.nextPhase();
 });
 
-btnDebug.addEventListener("click", () => {
-  for (let i = 0; i < 50; i++) {
+const DEFAULT_TEST_PLAYERS = 50;
+const MAX_TEST_PLAYERS = 500;
+
+function addTestPlayers() {
+  const rawCount = parseInt(debugPlayerCountInput.value, 10);
+  const count = Number.isNaN(rawCount)
+    ? DEFAULT_TEST_PLAYERS
+    : Math.min(MAX_TEST_PLAYERS, Math.max(1, rawCount));
+  debugPlayerCountInput.value = String(count);
+
+  for (let i = 0; i < count; i++) {
     let u;
     do {
       u = randomName();
@@ -1211,17 +1228,73 @@ btnDebug.addEventListener("click", () => {
     btnStart.disabled = false;
   }
   updatePlayerCount();
+}
+
+btnDebug.addEventListener("click", addTestPlayers);
+debugPlayerCountInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    addTestPlayers();
+  }
 });
 
-btnProc.addEventListener("click", () => {
+function showConfirmModal(message) {
+  const previousFocus = document.activeElement;
+  confirmModalMessage.textContent = message;
+  confirmOverlay.classList.add("visible");
+  confirmCancelButton.focus();
+
+  return new Promise((resolve) => {
+    const close = (result) => {
+      confirmOverlay.classList.remove("visible");
+      confirmOkButton.removeEventListener("click", onConfirm);
+      confirmCancelButton.removeEventListener("click", onCancel);
+      confirmOverlay.removeEventListener("click", onBackdropClick);
+      document.removeEventListener("keydown", onKeydown);
+      if (!result) {
+        previousFocus?.focus?.();
+      }
+      resolve(result);
+    };
+
+    const onConfirm = () => close(true);
+    const onCancel = () => close(false);
+    const onBackdropClick = (e) => {
+      if (e.target === confirmOverlay) {
+        close(false);
+      }
+    };
+    const onKeydown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close(false);
+      }
+    };
+
+    confirmOkButton.addEventListener("click", onConfirm);
+    confirmCancelButton.addEventListener("click", onCancel);
+    confirmOverlay.addEventListener("click", onBackdropClick);
+    document.addEventListener("keydown", onKeydown);
+  });
+}
+
+btnProc.addEventListener("click", async () => {
+  if (confirmOverlay.classList.contains("visible")) {
+    return;
+  }
   const unrevealed = document.querySelectorAll(
     "#eventLog .event:not(.revealed)"
   );
   const n = unrevealed.length;
-  const noun = n === 1 ? "event is" : "events are";
-  const pronoun = n === 1 ? "it" : "them";
-  if (n > 0 && !confirm(`${n} ${noun} still unrevealed. Skip ${pronoun}?`)) {
-    return;
+  if (n > 0) {
+    const noun = n === 1 ? "event is" : "events are";
+    const pronoun = n === 1 ? "it" : "them";
+    const confirmed = await showConfirmModal(
+      `${n} ${noun} still unrevealed. Skip ${pronoun}?`
+    );
+    if (!confirmed) {
+      return;
+    }
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
   window.nextPhase();
@@ -1233,7 +1306,22 @@ if (btnSettings) {
     toggleSettingsDropdown();
   });
 }
-closeOverlay.addEventListener("click", () => (overlay.style.display = "none"));
+function closeLeaderboard() {
+  overlay.style.display = "none";
+}
+
+closeOverlay.addEventListener("click", closeLeaderboard);
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay) {
+    closeLeaderboard();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && overlay.style.display === "flex") {
+    closeLeaderboard();
+    btnLeaderboard.focus();
+  }
+});
 if (btnClearLeaderboard) {
   btnClearLeaderboard.addEventListener("click", () => {
     if (typeof window.clearLeaderboard === "function") {

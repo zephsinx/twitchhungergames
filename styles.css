@@ -182,7 +182,17 @@ select:focus:not(:focus-visible) {
   width: 100%;
 }
 
+.settings-dropdown .debug-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5em;
+  width: 100%;
+}
+
 .settings-dropdown #debugButton {
+  flex: 1;
+  width: auto;
+  white-space: nowrap;
   font-size: 0.85rem;
   padding: 0.5em 0.7em;
   background: var(--bg-secondary);
@@ -196,6 +206,24 @@ select:focus:not(:focus-visible) {
 .settings-dropdown #debugButton:hover {
   opacity: 1;
   background: var(--bg-button);
+  border-color: var(--border-color-light);
+}
+
+.settings-dropdown #debugPlayerCount {
+  width: 4.5em;
+  min-width: 0;
+  margin: 0;
+  padding: 0.45em 0.5em;
+  font-size: 0.85rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.settings-dropdown #debugPlayerCount:hover,
+.settings-dropdown #debugPlayerCount:focus {
   border-color: var(--border-color-light);
 }
 
@@ -926,6 +954,78 @@ select:focus:not(:focus-visible) {
 #clearLeaderboardButton:hover {
   background: var(--remove-btn-color, #ff6b6b);
   filter: brightness(1.1);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, var(--opacity-overlay));
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: var(--z-overlay);
+}
+
+.modal-overlay.visible {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5em;
+  max-width: 420px;
+  width: calc(100% - 2em);
+  color: var(--text-primary);
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content p {
+  margin: 0 0 1.25em;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75em;
+}
+
+.modal-actions button {
+  padding: 0.6em 1.2em;
+  border-radius: 4px;
+  font-family: var(--theme-font-primary, sans-serif);
+  font-size: 1rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+#confirmCancelButton {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+#confirmCancelButton:hover {
+  background: var(--bg-button);
+  border-color: var(--border-color-light);
+}
+
+#confirmOkButton {
+  background: var(--bg-button);
+  border: 1px solid var(--border-color-light);
+}
+
+#confirmOkButton:hover {
+  background: var(--bg-button-hover);
 }
 
 @media (max-width: 767px) {
