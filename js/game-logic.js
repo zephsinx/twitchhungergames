@@ -551,15 +551,17 @@ async function runFinaleEvents(evObj) {
     return copy.slice(0, count);
   };
 
-  const getFinalePool = (fatal, maxTributes, minSurvivorsAfter) => {
+  const getFinalePool = (fatal, minSurvivorsAfter) => {
     const fits = (a) => {
-      if (a.hidden === true || a.tributes < 2 || a.tributes > maxTributes) {
+      if (a.hidden === true || a.tributes < 2 || a.tributes > remaining.length) {
         return false;
       }
       if (!fatal) return true;
       const kills = Array.isArray(a.killed) ? a.killed.length : 0;
       return (
-        kills > 0 && hasKiller(a) && maxTributes - kills >= minSurvivorsAfter
+        kills > 0 &&
+        hasKiller(a) &&
+        remaining.length - kills >= minSurvivorsAfter
       );
     };
     const primary = ((fatal ? evObj.fatal : evObj.nonfatal) || []).filter(fits);
@@ -569,14 +571,14 @@ async function runFinaleEvents(evObj) {
   };
 
   const msgs = [];
-  const queueBeat = (fatal, minSurvivorsAfter) => {
-    const pool = getFinalePool(fatal, remaining.length, minSurvivorsAfter);
+  const queueBeat = (fatal, minSurvivorsAfter = FINALE_FLOOR) => {
+    const pool = getFinalePool(fatal, minSurvivorsAfter);
     if (!pool.length) return false;
     const action = selectWeightedAction(pool, { allowReuseFallback: true });
     if (!action) return false;
     const pick = samplePlayers(remaining, action.tributes);
     msgs.push(buildEventMessage(action, pick));
-    if (fatal && Array.isArray(action.killed)) {
+    if (fatal) {
       const killedSet = new Set(action.killed.map((idx) => pick[idx]));
       remaining = remaining.filter((p) => !killedSet.has(p));
     }
@@ -584,19 +586,19 @@ async function runFinaleEvents(evObj) {
   };
 
   if (remaining.length > FINALE_FLOOR) {
-    queueBeat(false, FINALE_FLOOR);
+    queueBeat(false);
     while (remaining.length > FINALE_FLOOR) {
-      if (!queueBeat(true, FINALE_FLOOR)) break;
+      if (!queueBeat(true)) break;
       if (remaining.length > FINALE_FLOOR && Math.random() < 0.5) {
-        queueBeat(false, FINALE_FLOOR);
+        queueBeat(false);
       }
     }
   }
 
   if (remaining.length === FINALE_FLOOR) {
-    const clashBeats = msgs.length >= 3 ? 1 : Math.random() < 0.5 ? 1 : 2;
+    const clashBeats = msgs.length < 3 && Math.random() < 0.5 ? 2 : 1;
     for (let i = 0; i < clashBeats; i++) {
-      if (!queueBeat(false, FINALE_FLOOR)) break;
+      if (!queueBeat(false)) break;
     }
     queueBeat(true, 1);
   }

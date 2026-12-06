@@ -3099,22 +3099,6 @@
             {
                 "msg": "{0}, {1}, {2}, and {3} scramble across {hazard_slippery} for the high ground behind the milk jug.",
                 "tributes": 4
-            },
-            {
-                "msg": "{0} crouches behind {container_any}, listening for footsteps on the shelf.",
-                "tributes": 1
-            },
-            {
-                "msg": "{0} checks the edge on {weapon_cutting} and watches {location_any} from cover.",
-                "tributes": 1
-            },
-            {
-                "msg": "{0} climbs onto an upturned butter tub to get a clear view of the others.",
-                "tributes": 1
-            },
-            {
-                "msg": "{0} wipes condensation off {weapon_any} and waits for someone to cross the open rack.",
-                "tributes": 1
             }
         ],
         "fatal": [
