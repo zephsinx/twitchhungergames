@@ -1185,7 +1185,6 @@ btnStart.addEventListener("click", () => {
   window.currentPhaseType = currentPhaseType;
   window.usedFeastIndices = usedFeastIndices;
   window.usedArenaIndices = usedArenaIndices;
-  window.showdownRound = 0;
 
   playersGrid.style.display = "none";
   btnStart.style.display = "none";

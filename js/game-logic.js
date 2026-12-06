@@ -2,8 +2,6 @@ const RENDER_DELAY = 10;
 const BLOODBATH_PHASE_WEIGHT_MULTIPLIER = 5.25;
 const FINALE_THRESHOLD = 4;
 const FINALE_FLOOR = 2;
-const SHOWDOWN_MAX_ROUNDS = 2;
-const SHOWDOWN_ROUND1_KILL_CHANCE = 0.65;
 
 if (window.currentPhaseNumber === undefined) {
   window.currentPhaseNumber = 0;
@@ -13,9 +11,6 @@ if (window.eventsUsedThisPhase === undefined) {
 }
 if (window.recentEventUsage === undefined) {
   window.recentEventUsage = {};
-}
-if (window.showdownRound === undefined) {
-  window.showdownRound = 0;
 }
 
 function hasKiller(event) {
@@ -227,22 +222,7 @@ async function runPhase(type) {
     dayDisplay.style.color = window.ensureContrast
       ? window.ensureContrast(eventColor, "#121212", 3.0)
       : eventColor;
-    await runEvents(ev);
-  } else if (step === "showdown") {
-    const round = (window.showdownRound || 0) + 1;
-    window.showdownRound = round;
-    const ev = getFinalePhaseData(eventsData);
-    dayDisplay.textContent =
-      round > 1 ? `Final Showdown - Round ${round}` : "Final Showdown";
-    phaseDesc.textContent =
-      round > 1
-        ? "Both survived the first clash. This round decides the winner."
-        : "Only two remain. No way out.";
-    const eventColor = ev.color || "#ff4444";
-    dayDisplay.style.color = window.ensureContrast
-      ? window.ensureContrast(eventColor, "#121212", 3.0)
-      : eventColor;
-    await runShowdownEvents(ev);
+    await runFinaleEvents(ev);
   } else {
     const ev = eventsData[step];
     phaseDesc.textContent = ev.description || "";
@@ -485,18 +465,14 @@ async function runEvents(evObj) {
   const minSurvivors = Math.min(FINALE_FLOOR, aliveSet.size);
   const currentPhaseType = window.currentPhaseType || "";
   const isBloodbathEvent = currentPhaseType === "bloodbath";
-  const isFinaleEvent = currentPhaseType === "finale";
   const isExclusiveSpecial =
-    currentPhaseType === "arena" ||
-    currentPhaseType === "feast" ||
-    isFinaleEvent;
+    currentPhaseType === "arena" || currentPhaseType === "feast";
 
   const base = Math.floor(Math.random() * 3) + 1.25;
   const factor =
     base +
     consecutiveNoDeaths +
     (stage === 0 ? 1 : 0) +
-    (isFinaleEvent ? 1.5 : 0) +
     (window.lethalityModifier || 0);
   const msgs = [];
 
@@ -504,18 +480,14 @@ async function runEvents(evObj) {
 
   const buildPool = (fatal) => {
     const phasePool = (fatal ? evObj.fatal : evObj.nonfatal) || [];
-    const genericPool = isFinaleEvent
-      ? getFallbackFinalePool(eventsData, fatal)
-      : (fatal ? genericEvents.fatal : genericEvents.nonfatal) || [];
+    const genericPool =
+      (fatal ? genericEvents.fatal : genericEvents.nonfatal) || [];
     const phasePoolSet = new Set(phasePool);
     const fits = (a) => {
       const kills = Array.isArray(a.killed) ? a.killed.length : 0;
-      if (a.tributes > aliveSet.size) return false;
-      if (projectedAlive - kills < minSurvivors) return false;
-      if (isFinaleEvent && fatal && (a.tributes < 2 || !hasKiller(a))) {
-        return false;
-      }
-      return true;
+      return (
+        a.tributes <= aliveSet.size && projectedAlive - kills >= minSurvivors
+      );
     };
     let usingPhaseOnly = false;
     let pool;
@@ -564,23 +536,31 @@ async function runEvents(evObj) {
   await applyAndRenderMessages(msgs);
 }
 
-async function runShowdownEvents(evObj) {
+async function runFinaleEvents(evObj) {
   const participants = window.participants || [];
   const eventsData = window.eventsData;
-  const finalists = participants.filter((p) => p.alive);
-  if (finalists.length < 2) return;
+  let remaining = participants.filter((p) => p.alive);
+  if (remaining.length < 2) return;
 
-  const isFinalRound = window.showdownRound >= SHOWDOWN_MAX_ROUNDS;
-  const shouldKill =
-    isFinalRound || Math.random() < SHOWDOWN_ROUND1_KILL_CHANCE;
-  const totalBeats = Math.random() < 0.5 ? 2 : 3;
-  const nonfatalCount = shouldKill ? totalBeats - 1 : totalBeats;
+  const samplePlayers = (list, count) => {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, count);
+  };
 
-  const getShowdownPool = (fatal) => {
+  const getFinalePool = (fatal, maxTributes, minSurvivorsAfter) => {
     const fits = (a) => {
-      if (a.tributes !== 2 || a.hidden === true) return false;
+      if (a.hidden === true || a.tributes < 2 || a.tributes > maxTributes) {
+        return false;
+      }
       if (!fatal) return true;
-      return hasKiller(a) && Array.isArray(a.killed) && a.killed.length === 1;
+      const kills = Array.isArray(a.killed) ? a.killed.length : 0;
+      return (
+        kills > 0 && hasKiller(a) && maxTributes - kills >= minSurvivorsAfter
+      );
     };
     const primary = ((fatal ? evObj.fatal : evObj.nonfatal) || []).filter(fits);
     return primary.length
@@ -588,29 +568,37 @@ async function runShowdownEvents(evObj) {
       : getFallbackFinalePool(eventsData, fatal).filter(fits);
   };
 
-  const pickPair = () =>
-    Math.random() < 0.5
-      ? [finalists[0], finalists[1]]
-      : [finalists[1], finalists[0]];
-
   const msgs = [];
-  const nonfatalPool = getShowdownPool(false);
-  for (let i = 0; i < nonfatalCount && nonfatalPool.length; i++) {
-    const action = selectWeightedAction(nonfatalPool, {
-      allowReuseFallback: true,
-    });
-    if (!action) break;
-    msgs.push(buildEventMessage(action, pickPair()));
+  const queueBeat = (fatal, minSurvivorsAfter) => {
+    const pool = getFinalePool(fatal, remaining.length, minSurvivorsAfter);
+    if (!pool.length) return false;
+    const action = selectWeightedAction(pool, { allowReuseFallback: true });
+    if (!action) return false;
+    const pick = samplePlayers(remaining, action.tributes);
+    msgs.push(buildEventMessage(action, pick));
+    if (fatal && Array.isArray(action.killed)) {
+      const killedSet = new Set(action.killed.map((idx) => pick[idx]));
+      remaining = remaining.filter((p) => !killedSet.has(p));
+    }
+    return true;
+  };
+
+  if (remaining.length > FINALE_FLOOR) {
+    queueBeat(false, FINALE_FLOOR);
+    while (remaining.length > FINALE_FLOOR) {
+      if (!queueBeat(true, FINALE_FLOOR)) break;
+      if (remaining.length > FINALE_FLOOR && Math.random() < 0.5) {
+        queueBeat(false, FINALE_FLOOR);
+      }
+    }
   }
 
-  if (shouldKill) {
-    const fatalPool = getShowdownPool(true);
-    const action = fatalPool.length
-      ? selectWeightedAction(fatalPool, { allowReuseFallback: true })
-      : null;
-    if (action) {
-      msgs.push(buildEventMessage(action, pickPair()));
+  if (remaining.length === FINALE_FLOOR) {
+    const clashBeats = msgs.length >= 3 ? 1 : Math.random() < 0.5 ? 1 : 2;
+    for (let i = 0; i < clashBeats; i++) {
+      if (!queueBeat(false, FINALE_FLOOR)) break;
     }
+    queueBeat(true, 1);
   }
 
   await applyAndRenderMessages(msgs);
@@ -979,18 +967,15 @@ async function nextPhase() {
     return;
   }
 
-  if (stage !== 0 && aliveCount === FINALE_FLOOR) {
+  if (stage !== 0 && aliveCount <= FINALE_THRESHOLD) {
     if (killedThisDay.length > 0) {
       window.showFallen(currentDay);
       window.stage = 3;
       return;
     }
-    await runPhase("showdown");
-    window.stage = 3;
+    await runPhase("finale");
     return;
   }
-
-  const inFinale = stage !== 0 && aliveCount <= FINALE_THRESHOLD;
 
   switch (stage) {
     case 0:
@@ -998,7 +983,7 @@ async function nextPhase() {
       window.stage = 1;
       break;
     case 1:
-      await runPhase(inFinale ? "finale" : "day");
+      await runPhase("day");
       window.stage = 2;
       break;
     case 2:
@@ -1011,7 +996,7 @@ async function nextPhase() {
       }
       break;
     case 3:
-      await runPhase(inFinale ? "finale" : "night");
+      await runPhase("night");
       window.currentDay = (window.currentDay || 1) + 1;
       window.stage = 1;
       break;
@@ -1065,7 +1050,6 @@ function backToJoin(samePlayers) {
   window.currentPhaseNumber = 0;
   window.eventsUsedThisPhase = new Set();
   window.recentEventUsage = {};
-  window.showdownRound = 0;
   polymorphedPlayers.clear();
 
   if (typeof window.updateHeaderForGameState === "function") {
