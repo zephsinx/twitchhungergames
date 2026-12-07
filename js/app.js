@@ -1150,6 +1150,9 @@ btnStart.addEventListener("click", () => {
         alive: true,
         kills: 0,
         revealedKills: 0,
+        weapon: null,
+        ally: null,
+        rival: null,
       };
     }
     const nameEl = el.querySelector(".name");
@@ -1163,6 +1166,9 @@ btnStart.addEventListener("click", () => {
       alive: true,
       kills: 0,
       revealedKills: 0,
+      weapon: null,
+      ally: null,
+      rival: null,
     };
   });
   eliminationOrder = [];
@@ -1176,8 +1182,6 @@ btnStart.addEventListener("click", () => {
   revealedAlive = new Map();
   hiddenEventParticipants = new Set();
   currentPhaseType = null;
-  const usedFeastIndices = [];
-  const usedArenaIndices = [];
 
   window.participants = participants;
   window.eliminationOrder = eliminationOrder;
@@ -1191,8 +1195,7 @@ btnStart.addEventListener("click", () => {
   window.revealedAlive = revealedAlive;
   window.hiddenEventParticipants = hiddenEventParticipants;
   window.currentPhaseType = currentPhaseType;
-  window.usedFeastIndices = usedFeastIndices;
-  window.usedArenaIndices = usedArenaIndices;
+  window.initGameSessionState();
 
   playersGrid.style.display = "none";
   btnStart.style.display = "none";

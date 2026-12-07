@@ -1,7 +1,21 @@
+import {
+  BLOODBATH_PHASE_WEIGHT_MULTIPLIER,
+  DAY_NIGHT_PHASE_WEIGHT_MULTIPLIER,
+  STATEFUL_EVENT_WEIGHT_MULTIPLIER,
+  WITHIN_GAME_HISTORY_WINDOW,
+  FINALE_THRESHOLD,
+  FINALE_FLOOR,
+  normalizeEventMessage,
+  resolveInlineVariations,
+  getWithinGameDecayFactor,
+  canSatisfyState,
+  pickPlayersForAction,
+  applyEventStateChanges,
+} from "./event-state.js";
+
 const RENDER_DELAY = 10;
-const BLOODBATH_PHASE_WEIGHT_MULTIPLIER = 5.25;
-const FINALE_THRESHOLD = 4;
-const FINALE_FLOOR = 2;
+const CROSS_GAME_DECAY = [0.22, 0.45, 0.72];
+const CROSS_GAME_MEMORY_WINDOW = CROSS_GAME_DECAY.length + 1;
 
 if (window.currentPhaseNumber === undefined) {
   window.currentPhaseNumber = 0;
@@ -11,6 +25,75 @@ if (window.eventsUsedThisPhase === undefined) {
 }
 if (window.recentEventUsage === undefined) {
   window.recentEventUsage = {};
+}
+
+function getCrossGameHistoryKey() {
+  const prefix = (window.themeConfig && window.themeConfig.storagePrefix) || "game";
+  return `${prefix}CrossGameEventHistory`;
+}
+
+function loadCrossGameHistory() {
+  const empty = {
+    gameNumber: 0,
+    eventLastGame: {},
+    recentFeastIndices: [],
+    recentArenaIndices: [],
+  };
+  try {
+    const raw = sessionStorage.getItem(getCrossGameHistoryKey());
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw);
+    return {
+      gameNumber: typeof parsed.gameNumber === "number" ? parsed.gameNumber : 0,
+      eventLastGame:
+        parsed.eventLastGame && typeof parsed.eventLastGame === "object"
+          ? parsed.eventLastGame
+          : {},
+      recentFeastIndices: Array.isArray(parsed.recentFeastIndices)
+        ? parsed.recentFeastIndices
+        : [],
+      recentArenaIndices: Array.isArray(parsed.recentArenaIndices)
+        ? parsed.recentArenaIndices
+        : [],
+    };
+  } catch {
+    return empty;
+  }
+}
+
+function saveCrossGameHistory(history) {
+  const cutoff = history.gameNumber - CROSS_GAME_MEMORY_WINDOW;
+  const pruned = {};
+  Object.entries(history.eventLastGame).forEach(([key, gameNum]) => {
+    if (gameNum > cutoff) {
+      pruned[key] = gameNum;
+    }
+  });
+  history.eventLastGame = pruned;
+  try {
+    sessionStorage.setItem(getCrossGameHistoryKey(), JSON.stringify(history));
+  } catch {
+    return;
+  }
+}
+
+function initGameSessionState() {
+  const history = loadCrossGameHistory();
+  history.gameNumber += 1;
+  saveCrossGameHistory(history);
+  window.crossGameHistory = history;
+  window.usedFeastIndices = [...history.recentFeastIndices];
+  window.usedArenaIndices = [...history.recentArenaIndices];
+  window.currentPhaseNumber = 0;
+  window.eventsUsedThisPhase = new Set();
+  window.recentEventUsage = {};
+}
+
+function ensureCrossGameHistory() {
+  if (!window.crossGameHistory) {
+    window.crossGameHistory = loadCrossGameHistory();
+  }
+  return window.crossGameHistory;
 }
 
 function hasKiller(event) {
@@ -40,11 +123,6 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-function normalizeEventMessage(msg) {
-  if (!msg) return "";
-  return msg.replace(/\{[^}]+\}/g, "{*}");
-}
-
 function getDecayedWeight(
   event,
   baseWeight,
@@ -63,27 +141,33 @@ function getDecayedWeight(
     return 0;
   }
 
+  let effectiveWeight = baseWeight;
   const usagePhases = recentUsage[normalizedMsg];
-  if (!usagePhases || usagePhases.length === 0) {
-    return baseWeight;
-  }
+  if (usagePhases && usagePhases.length > 0) {
+    const mostRecentPhase = Math.max(...usagePhases);
+    const phasesSinceLastUse = currentPhaseNumber - mostRecentPhase;
+    const decayFactor = getWithinGameDecayFactor(phasesSinceLastUse);
 
-  const mostRecentPhase = Math.max(...usagePhases);
-  const phasesSinceLastUse = currentPhaseNumber - mostRecentPhase;
-
-  const decayFactor = Math.min(1.0, 0.05 + phasesSinceLastUse * 0.08);
-
-  if (usagePhases.length > 0) {
-    const cutoffPhase = currentPhaseNumber - 10;
+    const cutoffPhase = currentPhaseNumber - WITHIN_GAME_HISTORY_WINDOW;
     recentUsage[normalizedMsg] = usagePhases.filter(
       (phase) => phase > cutoffPhase
     );
     if (recentUsage[normalizedMsg].length === 0) {
       delete recentUsage[normalizedMsg];
     }
+    effectiveWeight *= decayFactor;
+  } else {
+    const history = ensureCrossGameHistory();
+    const lastGame = history.eventLastGame[normalizedMsg];
+    if (typeof lastGame === "number") {
+      const gamesAgo = history.gameNumber - lastGame;
+      if (gamesAgo >= 1 && gamesAgo <= CROSS_GAME_DECAY.length) {
+        effectiveWeight *= CROSS_GAME_DECAY[gamesAgo - 1];
+      }
+    }
   }
 
-  return baseWeight * decayFactor;
+  return effectiveWeight;
 }
 
 function getStepType(isDay) {
@@ -197,6 +281,9 @@ async function runPhase(type) {
         Math.floor(Math.random() * availableFeastIndices.length)
       ];
     window.usedFeastIndices.push(randomIndex);
+    const history = ensureCrossGameHistory();
+    history.recentFeastIndices = [...window.usedFeastIndices];
+    saveCrossGameHistory(history);
     const ev = feastEvents[randomIndex];
     phaseDesc.textContent = ev.description;
     dayDisplay.textContent = ev.title;
@@ -223,6 +310,9 @@ async function runPhase(type) {
         Math.floor(Math.random() * availableArenaIndices.length)
       ];
     window.usedArenaIndices.push(randomIndex);
+    const history = ensureCrossGameHistory();
+    history.recentArenaIndices = [...window.usedArenaIndices];
+    saveCrossGameHistory(history);
     const ev = eventsData.arena[randomIndex];
     phaseDesc.textContent = ev.description;
     dayDisplay.textContent = ev.title;
@@ -265,11 +355,7 @@ async function runPhase(type) {
 
 function selectWeightedAction(
   pool,
-  {
-    phasePoolSet = null,
-    isBloodbathEvent = false,
-    allowReuseFallback = false,
-  } = {}
+  { phasePoolSet = null, phaseWeightMultiplier = 1 } = {}
 ) {
   const currentPhaseNumber = window.currentPhaseNumber || 0;
 
@@ -277,8 +363,11 @@ function selectWeightedAction(
     let total = 0;
     pool.forEach((action) => {
       let baseWeight = action.weight !== undefined ? action.weight : 1;
-      if (isBloodbathEvent && phasePoolSet?.has(action)) {
-        baseWeight *= BLOODBATH_PHASE_WEIGHT_MULTIPLIER;
+      if (phaseWeightMultiplier !== 1 && phasePoolSet?.has(action)) {
+        baseWeight *= phaseWeightMultiplier;
+      }
+      if (action.requires) {
+        baseWeight *= STATEFUL_EVENT_WEIGHT_MULTIPLIER;
       }
       const decayedWeight = getDecayedWeight(
         action,
@@ -293,7 +382,7 @@ function selectWeightedAction(
   };
 
   let totalWeight = applyWeights(false);
-  if (totalWeight <= 0 && allowReuseFallback) {
+  if (totalWeight <= 0) {
     totalWeight = applyWeights(true);
   }
 
@@ -335,6 +424,9 @@ function selectWeightedAction(
     if (!window.recentEventUsage[normalizedMsg].includes(currentPhaseNumber)) {
       window.recentEventUsage[normalizedMsg].push(currentPhaseNumber);
     }
+
+    const history = ensureCrossGameHistory();
+    history.eventLastGame[normalizedMsg] = history.gameNumber;
   }
 
   pool.forEach((a) => {
@@ -353,8 +445,13 @@ function buildEventMessage(action, pick) {
   const eventHandlersLoaded = window.eventHandlersLoaded || false;
   const polymorphedPlayers = window.polymorphedPlayers || new Map();
 
-  let txt = action.msg;
+  let txt = resolveInlineVariations(action.msg);
   for (let i = 0; i < pick.length; i++) {
+    const weaponPlaceholder = `{${i}_weapon}`;
+    if (txt.includes(weaponPlaceholder)) {
+      const heldWeapon = String(pick[i].weapon || "a makeshift weapon");
+      txt = txt.replace(new RegExp(`\\{${i}_weapon\\}`, "g"), heldWeapon);
+    }
     const displayName = window.getDisplayName(pick[i].username);
     txt = txt.replace(new RegExp(`\\{${i}\\}`, "g"), displayName);
   }
@@ -402,6 +499,7 @@ function buildEventMessage(action, pick) {
   });
 
   const specialAnyCategories = ["item_any", "material_any"];
+  let chosenWeapon = null;
 
   [...types, ...specialAnyCategories, ...dynamicAnyCategories].forEach(
     (cat) => {
@@ -453,6 +551,13 @@ function buildEventMessage(action, pick) {
             ? picked.name
             : picked
           : placeholder;
+        if (
+          !chosenWeapon &&
+          candidates.length &&
+          (cat === "weapon_any" || cat.startsWith("weapon_"))
+        ) {
+          chosenWeapon = String(chosen);
+        }
         const safeChosen = window.escapeHtml(String(chosen));
         txt = txt.replace(
           new RegExp(window.escapeRegExp(placeholder), "g"),
@@ -461,6 +566,8 @@ function buildEventMessage(action, pick) {
       }
     }
   );
+
+  applyEventStateChanges(action, pick, chosenWeapon, window.participants || []);
 
   return {
     picks: pick,
@@ -481,9 +588,14 @@ async function runEvents(evObj) {
   let projectedAlive = aliveSet.size;
   const minSurvivors = Math.min(FINALE_FLOOR, aliveSet.size);
   const currentPhaseType = window.currentPhaseType || "";
-  const isBloodbathEvent = currentPhaseType === "bloodbath";
   const isExclusiveSpecial =
     currentPhaseType === "arena" || currentPhaseType === "feast";
+  let phaseWeightMultiplier = 1;
+  if (currentPhaseType === "bloodbath") {
+    phaseWeightMultiplier = BLOODBATH_PHASE_WEIGHT_MULTIPLIER;
+  } else if (currentPhaseType === "day" || currentPhaseType === "night") {
+    phaseWeightMultiplier = DAY_NIGHT_PHASE_WEIGHT_MULTIPLIER;
+  }
 
   const base = Math.floor(Math.random() * 3) + 1.25;
   const factor =
@@ -500,56 +612,50 @@ async function runEvents(evObj) {
     const genericPool =
       (fatal ? genericEvents.fatal : genericEvents.nonfatal) || [];
     const phasePoolSet = new Set(phasePool);
+    const aliveList = Array.from(aliveSet);
+    const aliveByName = new Map(aliveList.map((p) => [p.username, p]));
     const fits = (a) => {
       const kills = Array.isArray(a.killed) ? a.killed.length : 0;
       return (
-        a.tributes <= aliveSet.size && projectedAlive - kills >= minSurvivors
+        a.tributes <= aliveSet.size &&
+        projectedAlive - kills >= minSurvivors &&
+        canSatisfyState(a, aliveList, aliveByName)
       );
     };
-    let usingPhaseOnly = false;
     let pool;
     if (isExclusiveSpecial) {
       pool = phasePool.filter(fits);
-      if (pool.length) {
-        usingPhaseOnly = true;
-      } else {
+      if (!pool.length) {
         pool = genericPool.filter(fits);
       }
     } else {
       pool = [...phasePool, ...genericPool].filter(fits);
     }
-    return { pool, phasePoolSet, usingPhaseOnly };
+    return { pool, phasePoolSet };
   };
 
   while (aliveSet.size > 0) {
     const roll = Math.floor(Math.random() * 11);
     const useFatal = roll < factor && projectedAlive > minSurvivors;
-    let { pool, phasePoolSet, usingPhaseOnly } = buildPool(useFatal);
+    let { pool, phasePoolSet } = buildPool(useFatal);
     if (!pool.length && useFatal) {
-      ({ pool, phasePoolSet, usingPhaseOnly } = buildPool(false));
+      ({ pool, phasePoolSet } = buildPool(false));
     }
     if (!pool.length) break;
 
     const action = selectWeightedAction(pool, {
       phasePoolSet,
-      isBloodbathEvent,
-      allowReuseFallback: usingPhaseOnly,
+      phaseWeightMultiplier,
     });
     if (!action) break;
 
-    const pick = [];
-    const avail = Array.from(aliveSet);
-    for (let i = 0; i < action.tributes; i++) {
-      const idx = Math.floor(Math.random() * avail.length);
-      pick.push(avail.splice(idx, 1)[0]);
-      aliveSet.delete(pick[pick.length - 1]);
-    }
-
+    const pick = pickPlayersForAction(action, aliveSet);
     const killsCount = Array.isArray(action.killed) ? action.killed.length : 0;
     msgs.push(buildEventMessage(action, pick));
     projectedAlive -= killsCount;
   }
 
+  saveCrossGameHistory(ensureCrossGameHistory());
   await applyAndRenderMessages(msgs);
 }
 
@@ -559,18 +665,15 @@ async function runFinaleEvents(evObj) {
   let remaining = participants.filter((p) => p.alive);
   if (remaining.length < 2) return;
 
-  const samplePlayers = (list, count) => {
-    const copy = list.slice();
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy.slice(0, count);
-  };
-
   const getFinalePool = (fatal, minSurvivorsAfter) => {
+    const aliveByName = new Map(remaining.map((p) => [p.username, p]));
     const fits = (a) => {
-      if (a.hidden === true || a.tributes < 2 || a.tributes > remaining.length) {
+      if (
+        a.hidden === true ||
+        a.tributes < 2 ||
+        a.tributes > remaining.length ||
+        !canSatisfyState(a, remaining, aliveByName)
+      ) {
         return false;
       }
       if (!fatal) return true;
@@ -591,9 +694,9 @@ async function runFinaleEvents(evObj) {
   const queueBeat = (fatal, minSurvivorsAfter = FINALE_FLOOR) => {
     const pool = getFinalePool(fatal, minSurvivorsAfter);
     if (!pool.length) return false;
-    const action = selectWeightedAction(pool, { allowReuseFallback: true });
+    const action = selectWeightedAction(pool);
     if (!action) return false;
-    const pick = samplePlayers(remaining, action.tributes);
+    const pick = pickPlayersForAction(action, new Set(remaining));
     msgs.push(buildEventMessage(action, pick));
     if (fatal) {
       const killedSet = new Set(action.killed.map((idx) => pick[idx]));
@@ -620,6 +723,7 @@ async function runFinaleEvents(evObj) {
     queueBeat(true, 1);
   }
 
+  saveCrossGameHistory(ensureCrossGameHistory());
   await applyAndRenderMessages(msgs);
 }
 
@@ -1068,8 +1172,6 @@ function backToJoin(samePlayers) {
   window.revealedAlive = new Map();
   window.hiddenEventParticipants = new Set();
   window.currentPhaseType = null;
-  window.usedFeastIndices = [];
-  window.usedArenaIndices = [];
   window.currentPhaseNumber = 0;
   window.eventsUsedThisPhase = new Set();
   window.recentEventUsage = {};
@@ -1083,6 +1185,7 @@ function backToJoin(samePlayers) {
   }
 }
 
+window.initGameSessionState = initGameSessionState;
 window.getStepType = getStepType;
 window.runPhase = runPhase;
 window.runEvents = runEvents;
