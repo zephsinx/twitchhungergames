@@ -18,10 +18,16 @@
 <body>
   <div id="header">
     <button id="startButton" disabled>Start Games</button>
-    <select id="themeSelector" aria-label="Select theme">
-      <option value="fridge">Fridge Survival</option>
-    </select>
-    <input id="channelInput" placeholder="Enter Twitch channel" aria-label="Enter Twitch channel">
+    <div id="themeControl" class="header-field">
+      <label for="themeSelector" class="header-label">Theme</label>
+      <select id="themeSelector">
+        <option value="fridge">Fridge Survival</option>
+      </select>
+    </div>
+    <div id="channelControl" class="header-field">
+      <label for="channelInput" class="header-label">Twitch channel</label>
+      <input id="channelInput" placeholder="Enter Twitch channel">
+    </div>
     <button id="connectButton">Connect</button>
     <span id="status"></span>
     <button id="leaderboardButton">Leaderboard</button>
@@ -131,7 +137,7 @@
         <p id="confirmModalMessage"></p>
         <div class="modal-actions">
           <button id="confirmCancelButton" type="button">Cancel</button>
-          <button id="confirmOkButton" type="button">Skip</button>
+          <button id="confirmOkButton" type="button">Reveal</button>
         </div>
       </div>
     </div>

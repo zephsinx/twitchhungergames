@@ -250,6 +250,18 @@ function showFallen(day) {
   });
   eventLog.append(txt, grid);
   window.killedThisDay = [];
+  updateProceedButton();
+}
+
+function updateProceedButton() {
+  const btnProc = document.getElementById("proceedButton");
+  if (!btnProc) return;
+  const hasUnrevealed = Boolean(
+    document.querySelector("#eventLog .event:not(.revealed)")
+  );
+  btnProc.textContent = hasUnrevealed
+    ? "Reveal All Events"
+    : "Proceed to Next Phase";
 }
 
 function showWinner() {
@@ -759,8 +771,11 @@ function addPlayer(u, c) {
   cont.className = "player";
   cont.dataset.username = u;
   const btn = document.createElement("button");
+  btn.type = "button";
   btn.className = "removeBtn";
-  btn.textContent = "x";
+  btn.innerHTML =
+    '<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  btn.setAttribute("aria-label", `Remove ${u}`);
   btn.addEventListener("click", () => {
     players.delete(u);
     cont.remove();
@@ -843,8 +858,11 @@ function addFakePlayer(u, c) {
   cont.className = "player";
   cont.dataset.username = u;
   const btn = document.createElement("button");
+  btn.type = "button";
   btn.className = "removeBtn";
-  btn.textContent = "x";
+  btn.innerHTML =
+    '<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  btn.setAttribute("aria-label", `Remove ${u}`);
   btn.addEventListener("click", () => {
     players.delete(u);
     cont.remove();
@@ -1035,6 +1053,7 @@ window.ensureContrast = ensureContrast;
 window.getUserTooltipText = getUserTooltipText;
 window.getDisplayName = getDisplayName;
 window.showFallen = showFallen;
+window.updateProceedButton = updateProceedButton;
 window.showWinner = showWinner;
 window.renderLeaderboard = renderLeaderboard;
 window.showLeaderboard = showLeaderboard;
