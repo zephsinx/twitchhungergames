@@ -250,6 +250,18 @@ function showFallen(day) {
   });
   eventLog.append(txt, grid);
   window.killedThisDay = [];
+  updateProceedButton();
+}
+
+function updateProceedButton() {
+  const btnProc = document.getElementById("proceedButton");
+  if (!btnProc) return;
+  const hasUnrevealed = Boolean(
+    document.querySelector("#eventLog .event:not(.revealed)")
+  );
+  btnProc.textContent = hasUnrevealed
+    ? "Reveal All Events"
+    : "Proceed to Next Phase";
 }
 
 function showWinner() {
@@ -1041,6 +1053,7 @@ window.ensureContrast = ensureContrast;
 window.getUserTooltipText = getUserTooltipText;
 window.getDisplayName = getDisplayName;
 window.showFallen = showFallen;
+window.updateProceedButton = updateProceedButton;
 window.showWinner = showWinner;
 window.renderLeaderboard = renderLeaderboard;
 window.showLeaderboard = showLeaderboard;

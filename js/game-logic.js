@@ -238,6 +238,9 @@ function revealAllUnrevealedEvents() {
 
   const unrevealedEvents = eventLog.querySelectorAll(".event:not(.revealed)");
   unrevealedEvents.forEach((evEl) => markEventRevealed(evEl));
+  if (typeof window.updateProceedButton === "function") {
+    window.updateProceedButton();
+  }
 }
 
 async function runPhase(type) {
@@ -1059,6 +1062,9 @@ async function applyAndRenderMessages(msgs) {
             return;
           }
           markEventRevealed(evEl);
+          if (typeof window.updateProceedButton === "function") {
+            window.updateProceedButton();
+          }
           if (typeof window.renderLeaderboard === "function") {
             const leaderboardOverlay =
               document.getElementById("leaderboardOverlay");
@@ -1074,8 +1080,15 @@ async function applyAndRenderMessages(msgs) {
       });
 
       eventLog.appendChild(evEl);
+      if (typeof window.updateProceedButton === "function") {
+        window.updateProceedButton();
+      }
       await sleep(RENDER_DELAY);
     }
+  }
+
+  if (typeof window.updateProceedButton === "function") {
+    window.updateProceedButton();
   }
 
   window.killedThisDay = killedThisDay;
@@ -1183,6 +1196,9 @@ function backToJoin(samePlayers) {
   }
   if (typeof window.updatePlayerCount === "function") {
     window.updatePlayerCount();
+  }
+  if (typeof window.updateProceedButton === "function") {
+    window.updateProceedButton();
   }
 }
 

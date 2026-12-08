@@ -1315,11 +1315,21 @@ btnProc.addEventListener("click", async () => {
     const noun = n === 1 ? "event is" : "events are";
     const pronoun = n === 1 ? "it" : "them";
     const confirmed = await showConfirmModal(
-      `${n} ${noun} still unrevealed. Skip ${pronoun}?`
+      `${n} ${noun} still unrevealed. Reveal ${pronoun}?`
     );
     if (!confirmed) {
       return;
     }
+    if (typeof window.revealAllUnrevealedEvents === "function") {
+      window.revealAllUnrevealedEvents();
+    }
+    if (
+      typeof window.renderLeaderboard === "function" &&
+      overlay.style.display === "flex"
+    ) {
+      window.renderLeaderboard();
+    }
+    return;
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
   window.nextPhase();
