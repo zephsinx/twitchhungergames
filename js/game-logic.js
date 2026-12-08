@@ -28,7 +28,8 @@ if (window.recentEventUsage === undefined) {
 }
 
 function getCrossGameHistoryKey() {
-  const prefix = (window.themeConfig && window.themeConfig.storagePrefix) || "game";
+  const prefix =
+    (window.themeConfig && window.themeConfig.storagePrefix) || "game";
   return `${prefix}CrossGameEventHistory`;
 }
 

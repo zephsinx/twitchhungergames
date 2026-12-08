@@ -1,858 +1,858 @@
 {
-	"weapon_blunt": [
-		{
-			"name": "a frozen pea",
-			"max_kills": 1
-		},
-		{
-			"name": "a crouton",
-			"max_kills": 1
-		},
-		{
-			"name": "a stale breadcrumb",
-			"max_kills": 1
-		},
-		{
-			"name": "a cheese cube",
-			"max_kills": 1
-		},
-		{
-			"name": "a grape",
-			"max_kills": 1
-		},
-		{
-			"name": "a cherry tomato",
-			"max_kills": 2
-		},
-		{
-			"name": "a marble-sized meatball",
-			"max_kills": 2
-		},
-		{
-			"name": "a bottle cap",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen blueberry",
-			"max_kills": 1
-		},
-		{
-			"name": "a hardened pasta noodle",
-			"max_kills": 1
-		},
-		{
-			"name": "a petrified raisin",
-			"max_kills": 1
-		},
-		{
-			"name": "an olive pit",
-			"max_kills": 1
-		},
-		{
-			"name": "a sugar cube",
-			"max_kills": 1
-		},
-		{
-			"name": "a hardened gummy bear",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen corn kernel",
-			"max_kills": 1
-		},
-		{
-			"name": "a compacted rice ball",
-			"max_kills": 2
-		},
-		{
-			"name": "a solidified butter cube",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen dumpling",
-			"max_kills": 2
-		},
-		{
-			"name": "a hardened garlic clove",
-			"max_kills": 1
-		},
-		{
-			"name": "a stale pretzel nugget",
-			"max_kills": 1
-		},
-		{
-			"name": "a deli meat knot",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen potsticker",
-			"max_kills": 2
-		},
-		{
-			"name": "a hardened bagel chunk",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen edamame pod",
-			"max_kills": 1
-		},
-		{
-			"name": "a compacted falafel ball",
-			"max_kills": 2
-		},
-		{
-			"name": "a petrified cookie crumb",
-			"max_kills": 1
-		},
-		{
-			"name": "a walnut shell fragment",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen radish",
-			"max_kills": 2
-		},
-		{
-			"name": "a hardened soy-sauce cap",
-			"max_kills": 1
-		},
-		{
-			"name": "a dense mozzarella pearl",
-			"max_kills": 1
-		}
-	],
-	"weapon_cutting": [
-		{
-			"name": "a broken eggshell shard",
-			"max_kills": 1
-		},
-		{
-			"name": "a cheese-grater splinter",
-			"max_kills": 2
-		},
-		{
-			"name": "a twist-tie garrote",
-			"max_kills": 1
-		},
-		{
-			"name": "a jagged pickle chip",
-			"max_kills": 1
-		},
-		{
-			"name": "a shattered toothpick",
-			"max_kills": 1
-		},
-		{
-			"name": "a razor-thin carrot slice",
-			"max_kills": 1
-		},
-		{
-			"name": "a sardine-can pull tab",
-			"max_kills": 2
-		},
-		{
-			"name": "an aluminum-foil blade",
-			"max_kills": 1
-		},
-		{
-			"name": "a broken pretzel stick",
-			"max_kills": 1
-		},
-		{
-			"name": "a crystallized sugar edge",
-			"max_kills": 1
-		},
-		{
-			"name": "a shard of hard candy",
-			"max_kills": 2
-		},
-		{
-			"name": "a sharp parmesan rind",
-			"max_kills": 1
-		},
-		{
-			"name": "a broken jar-glass sliver",
-			"max_kills": 2
-		},
-		{
-			"name": "a serrated bottle-cap edge",
-			"max_kills": 1
-		},
-		{
-			"name": "a split almond shell",
-			"max_kills": 1
-		},
-		{
-			"name": "a celery-string garrote",
-			"max_kills": 1
-		},
-		{
-			"name": "a tortilla-chip shard",
-			"max_kills": 1
-		},
-		{
-			"name": "a dried mango-peel strip",
-			"max_kills": 1
-		},
-		{
-			"name": "a crisp scallion blade",
-			"max_kills": 1
-		},
-		{
-			"name": "a cracked ice-tray splinter",
-			"max_kills": 1
-		},
-		{
-			"name": "a hardened wonton-wrapper edge",
-			"max_kills": 1
-		},
-		{
-			"name": "a jagged citrus-zest strip",
-			"max_kills": 1
-		},
-		{
-			"name": "a snapped plastic-lid edge",
-			"max_kills": 2
-		},
-		{
-			"name": "a shaved coconut shard",
-			"max_kills": 1
-		},
-		{
-			"name": "a cracked pistachio-shell blade",
-			"max_kills": 1
-		},
-		{
-			"name": "a bread-bag plastic clip",
-			"max_kills": 1
-		},
-		{
-			"name": "a jagged foil-seal ring",
-			"max_kills": 1
-		},
-		{
-			"name": "a chipped saucer edge",
-			"max_kills": 2
-		}
-	],
-	"weapon_piercing": [
-		{
-			"name": "a toothpick",
-			"max_kills": 1
-		},
-		{
-			"name": "a cocktail sword",
-			"max_kills": 1
-		},
-		{
-			"name": "a bent twist-tie spike",
-			"max_kills": 1
-		},
-		{
-			"name": "a splintered chopstick tip",
-			"max_kills": 1
-		},
-		{
-			"name": "a corn-cob holder prong",
-			"max_kills": 2
-		},
-		{
-			"name": "a bamboo skewer shard",
-			"max_kills": 2
-		},
-		{
-			"name": "a plastic-fork tine",
-			"max_kills": 1
-		},
-		{
-			"name": "a bag-clip tooth",
-			"max_kills": 1
-		},
-		{
-			"name": "a dried rosemary needle",
-			"max_kills": 1
-		},
-		{
-			"name": "a fish bone",
-			"max_kills": 1
-		},
-		{
-			"name": "a sharpened pretzel stick",
-			"max_kills": 1
-		},
-		{
-			"name": "a crab-leg tip",
-			"max_kills": 1
-		},
-		{
-			"name": "a broken thermometer tip",
-			"max_kills": 2
-		},
-		{
-			"name": "a shattered candy-cane point",
-			"max_kills": 1
-		},
-		{
-			"name": "a cocktail-umbrella splinter",
-			"max_kills": 1
-		},
-		{
-			"name": "a kebab-skewer point",
-			"max_kills": 2
-		},
-		{
-			"name": "a snapped popsicle-stick spike",
-			"max_kills": 1
-		},
-		{
-			"name": "a citrus-zester tooth",
-			"max_kills": 1
-		},
-		{
-			"name": "a party-platter bamboo pick",
-			"max_kills": 1
-		},
-		{
-			"name": "a sharpened baby-carrot tip",
-			"max_kills": 1
-		},
-		{
-			"name": "a cocktail-olive spear",
-			"max_kills": 1
-		},
-		{
-			"name": "a hard-shell lobster prong",
-			"max_kills": 2
-		},
-		{
-			"name": "a dried chili-stem needle",
-			"max_kills": 1
-		},
-		{
-			"name": "a broken clove spike",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen-pea-pod thorn",
-			"max_kills": 1
-		},
-		{
-			"name": "a foil-twist lance",
-			"max_kills": 1
-		}
-	],
-	"weapon_projectile": [
-		{
-			"name": "a rubber-band slingshot",
-			"max_kills": 1
-		},
-		{
-			"name": "a popcorn-kernel launcher",
-			"max_kills": 1
-		},
-		{
-			"name": "a dried-rice blowgun",
-			"max_kills": 1
-		},
-		{
-			"name": "a pea shooter",
-			"max_kills": 1
-		},
-		{
-			"name": "a spring-loaded bread clip",
-			"max_kills": 2
-		},
-		{
-			"name": "a plastic-spoon catapult",
-			"max_kills": 2
-		},
-		{
-			"name": "a bean flicker",
-			"max_kills": 1
-		},
-		{
-			"name": "a pistachio-shell sling",
-			"max_kills": 1
-		},
-		{
-			"name": "a seed spitter",
-			"max_kills": 1
-		},
-		{
-			"name": "a crumb cannon",
-			"max_kills": 2
-		},
-		{
-			"name": "a grape-shot launcher",
-			"max_kills": 3
-		},
-		{
-			"name": "a toothpick crossbow",
-			"max_kills": 2
-		},
-		{
-			"name": "a peppercorn sling",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen-pea mortar",
-			"max_kills": 2
-		},
-		{
-			"name": "a cherry-pit sling",
-			"max_kills": 1
-		},
-		{
-			"name": "a chickpea sling",
-			"max_kills": 1
-		},
-		{
-			"name": "a dried-cranberry launcher",
-			"max_kills": 1
-		},
-		{
-			"name": "an olive-pit spitter",
-			"max_kills": 1
-		},
-		{
-			"name": "a straw dart-tube",
-			"max_kills": 2
-		},
-		{
-			"name": "a bean-sprout blowgun",
-			"max_kills": 1
-		},
-		{
-			"name": "a lentil popper",
-			"max_kills": 1
-		},
-		{
-			"name": "a caper catapult",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen-edamame launcher",
-			"max_kills": 2
-		},
-		{
-			"name": "a sesame-seed scattergun",
-			"max_kills": 1
-		},
-		{
-			"name": "a grape-tomato mortar",
-			"max_kills": 2
-		},
-		{
-			"name": "a bottle-cap frisbee",
-			"max_kills": 1
-		}
-	],
-	"weapon_fire": [
-		{
-			"name": "a hot-sauce grenade",
-			"max_kills": 2
-		},
-		{
-			"name": "a sriracha packet bomb",
-			"max_kills": 2
-		},
-		{
-			"name": "a wasabi paste glob",
-			"max_kills": 1
-		},
-		{
-			"name": "a jalapeno-juice vial",
-			"max_kills": 1
-		},
-		{
-			"name": "a horseradish flask",
-			"max_kills": 1
-		},
-		{
-			"name": "a cayenne powder bomb",
-			"max_kills": 2
-		},
-		{
-			"name": "a ghost-pepper extract vial",
-			"max_kills": 3
-		},
-		{
-			"name": "a hot-mustard ampoule",
-			"max_kills": 2
-		},
-		{
-			"name": "a chili-oil dropper",
-			"max_kills": 1
-		},
-		{
-			"name": "a habanero extract needle",
-			"max_kills": 2
-		},
-		{
-			"name": "a cracked-pepper smoke bomb",
-			"max_kills": 1
-		},
-		{
-			"name": "a ginger-burn paste packet",
-			"max_kills": 1
-		},
-		{
-			"name": "a fermented kimchi grenade",
-			"max_kills": 2
-		},
-		{
-			"name": "a tabasco dropper",
-			"max_kills": 1
-		},
-		{
-			"name": "a ghost-chili paste packet",
-			"max_kills": 3
-		},
-		{
-			"name": "a scotch-bonnet oil vial",
-			"max_kills": 2
-		},
-		{
-			"name": "a blackened-garlic burn bomb",
-			"max_kills": 1
-		},
-		{
-			"name": "a chipotle paste grenade",
-			"max_kills": 2
-		},
-		{
-			"name": "a sambal oelek ampoule",
-			"max_kills": 1
-		},
-		{
-			"name": "a harissa burn flask",
-			"max_kills": 2
-		},
-		{
-			"name": "a chili-crisp jar bomb",
-			"max_kills": 2
-		},
-		{
-			"name": "a hot-honey dripper",
-			"max_kills": 1
-		},
-		{
-			"name": "a curry-paste flare",
-			"max_kills": 1
-		},
-		{
-			"name": "a pickled-jalapeno dart",
-			"max_kills": 1
-		},
-		{
-			"name": "a red-pepper flake pouch",
-			"max_kills": 1
-		}
-	],
-	"weapon_cold": [
-		{
-			"name": "an ice-crystal spike",
-			"max_kills": 1
-		},
-		{
-			"name": "an icicle javelin",
-			"max_kills": 2
-		},
-		{
-			"name": "a frozen-grape mace",
-			"max_kills": 2
-		},
-		{
-			"name": "a mini ice-cube club",
-			"max_kills": 2
-		},
-		{
-			"name": "a frost-caked twist-tie whip",
-			"max_kills": 2
-		},
-		{
-			"name": "a dry-ice shard",
-			"max_kills": 2
-		},
-		{
-			"name": "a frozen-broth cube",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen-butter-pat blade",
-			"max_kills": 2
-		},
-		{
-			"name": "a freezer-burn crystal",
-			"max_kills": 1
-		},
-		{
-			"name": "a frost-rimed foil dart",
-			"max_kills": 1
-		},
-		{
-			"name": "a shaved-ice sling",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen-yogurt pellet",
-			"max_kills": 1
-		},
-		{
-			"name": "a frosted wire hook",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen-berry bola",
-			"max_kills": 2
-		},
-		{
-			"name": "a chill-pack gel pouch",
-			"max_kills": 2
-		},
-		{
-			"name": "a crystallized juice shard",
-			"max_kills": 1
-		},
-		{
-			"name": "a popsicle-stick frost shiv",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen carrot coin",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen olive-oil pellet",
-			"max_kills": 1
-		},
-		{
-			"name": "a frost-crusted bottle cap",
-			"max_kills": 1
-		},
-		{
-			"name": "a sub-zero foil spike",
-			"max_kills": 1
-		},
-		{
-			"name": "a frozen-pea-pod baton",
-			"max_kills": 1
-		},
-		{
-			"name": "a tiny ice-tray splinter",
-			"max_kills": 2
-		},
-		{
-			"name": "a glacier-cold spoon shard",
-			"max_kills": 2
-		},
-		{
-			"name": "a frost-packed snow-pea spear",
-			"max_kills": 1
-		}
-	],
-	"weapon_chemical": [
-		{
-			"name": "a baking-soda bomb",
-			"max_kills": 2
-		},
-		{
-			"name": "a vinegar eyedropper",
-			"max_kills": 1
-		},
-		{
-			"name": "a lemon-juice squirter",
-			"max_kills": 1
-		},
-		{
-			"name": "a mold-spore grenade",
-			"max_kills": 2
-		},
-		{
-			"name": "a spoiled-milk vial",
-			"max_kills": 1
-		},
-		{
-			"name": "a fermented-juice bomb",
-			"max_kills": 2
-		},
-		{
-			"name": "a pickle-brine spritzer",
-			"max_kills": 1
-		},
-		{
-			"name": "a blue-cheese spore pod",
-			"max_kills": 2
-		},
-		{
-			"name": "a fermented-apple grenade",
-			"max_kills": 2
-		},
-		{
-			"name": "a lime-acid dropper",
-			"max_kills": 1
-		},
-		{
-			"name": "a kombucha-acid vial",
-			"max_kills": 1
-		},
-		{
-			"name": "an expired-ranch capsule",
-			"max_kills": 1
-		},
-		{
-			"name": "a blue-cheese mist bottle",
-			"max_kills": 2
-		},
-		{
-			"name": "a brown-guacamole spore pod",
-			"max_kills": 2
-		},
-		{
-			"name": "a sauerkraut-brine gun",
-			"max_kills": 1
-		},
-		{
-			"name": "a curdled-buttermilk vial",
-			"max_kills": 1
-		},
-		{
-			"name": "a vinegar-brine sprayer",
-			"max_kills": 1
-		},
-		{
-			"name": "a rotten-fruit enzyme vial",
-			"max_kills": 2
-		},
-		{
-			"name": "a mystery-juice ampoule",
-			"max_kills": 2
-		},
-		{
-			"name": "a sour-whey dart",
-			"max_kills": 1
-		},
-		{
-			"name": "a fermented-salsa popper",
-			"max_kills": 2
-		},
-		{
-			"name": "a gray-broth flask",
-			"max_kills": 2
-		},
-		{
-			"name": "a rotten-garlic oil dropper",
-			"max_kills": 1
-		},
-		{
-			"name": "a liquefied-spinach bomb",
-			"max_kills": 2
-		},
-		{
-			"name": "a mold-dusted crumb bomb",
-			"max_kills": 2
-		}
-	],
-	"weapon_explosive": [
-		{
-			"name": "a pressurized soda-cap bomb",
-			"max_kills": 4
-		},
-		{
-			"name": "a Mentos-and-cola capsule",
-			"max_kills": 5
-		},
-		{
-			"name": "a bloated yogurt-cup mine",
-			"max_kills": 2
-		},
-		{
-			"name": "a baking-soda-and-vinegar vial",
-			"max_kills": 3
-		},
-		{
-			"name": "a carbonation grenade",
-			"max_kills": 2
-		},
-		{
-			"name": "an overpressured bottle-cap mine",
-			"max_kills": 2
-		},
-		{
-			"name": "a champagne-cork mortar",
-			"max_kills": 3
-		},
-		{
-			"name": "a fermented-pickle-jar bomb",
-			"max_kills": 4
-		},
-		{
-			"name": "a yeast-packet popper",
-			"max_kills": 2
-		},
-		{
-			"name": "a shaken-beer-can mine",
-			"max_kills": 3
-		},
-		{
-			"name": "a pressurized whipped-cream nozzle",
-			"max_kills": 2
-		},
-		{
-			"name": "a bloated sauce-packet bomb",
-			"max_kills": 2
-		},
-		{
-			"name": "a shaken-kombucha vial",
-			"max_kills": 3
-		},
-		{
-			"name": "a fizzing seltzer grenade",
-			"max_kills": 3
-		},
-		{
-			"name": "a bloated hummus-tub mine",
-			"max_kills": 3
-		},
-		{
-			"name": "a shaken-dressing ampoule",
-			"max_kills": 2
-		},
-		{
-			"name": "an overpressured kefir cap",
-			"max_kills": 3
-		},
-		{
-			"name": "a sealed kimchi-brine bomb",
-			"max_kills": 4
-		},
-		{
-			"name": "a ruptured juice-pouch mine",
-			"max_kills": 2
-		},
-		{
-			"name": "a popped biscuit-dough charge",
-			"max_kills": 3
-		},
-		{
-			"name": "a swollen tofu-pack mine",
-			"max_kills": 2
-		},
-		{
-			"name": "a fizzy ginger-beer bomb",
-			"max_kills": 3
-		},
-		{
-			"name": "a pressurized mustard packet",
-			"max_kills": 2
-		},
-		{
-			"name": "a fermented-salsa charge",
-			"max_kills": 3
-		},
-		{
-			"name": "a pressurized ketchup packet",
-			"max_kills": 2
-		}
-	]
+  "weapon_blunt": [
+    {
+      "name": "a frozen pea",
+      "max_kills": 1
+    },
+    {
+      "name": "a crouton",
+      "max_kills": 1
+    },
+    {
+      "name": "a stale breadcrumb",
+      "max_kills": 1
+    },
+    {
+      "name": "a cheese cube",
+      "max_kills": 1
+    },
+    {
+      "name": "a grape",
+      "max_kills": 1
+    },
+    {
+      "name": "a cherry tomato",
+      "max_kills": 2
+    },
+    {
+      "name": "a marble-sized meatball",
+      "max_kills": 2
+    },
+    {
+      "name": "a bottle cap",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen blueberry",
+      "max_kills": 1
+    },
+    {
+      "name": "a hardened pasta noodle",
+      "max_kills": 1
+    },
+    {
+      "name": "a petrified raisin",
+      "max_kills": 1
+    },
+    {
+      "name": "an olive pit",
+      "max_kills": 1
+    },
+    {
+      "name": "a sugar cube",
+      "max_kills": 1
+    },
+    {
+      "name": "a hardened gummy bear",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen corn kernel",
+      "max_kills": 1
+    },
+    {
+      "name": "a compacted rice ball",
+      "max_kills": 2
+    },
+    {
+      "name": "a solidified butter cube",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen dumpling",
+      "max_kills": 2
+    },
+    {
+      "name": "a hardened garlic clove",
+      "max_kills": 1
+    },
+    {
+      "name": "a stale pretzel nugget",
+      "max_kills": 1
+    },
+    {
+      "name": "a deli meat knot",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen potsticker",
+      "max_kills": 2
+    },
+    {
+      "name": "a hardened bagel chunk",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen edamame pod",
+      "max_kills": 1
+    },
+    {
+      "name": "a compacted falafel ball",
+      "max_kills": 2
+    },
+    {
+      "name": "a petrified cookie crumb",
+      "max_kills": 1
+    },
+    {
+      "name": "a walnut shell fragment",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen radish",
+      "max_kills": 2
+    },
+    {
+      "name": "a hardened soy-sauce cap",
+      "max_kills": 1
+    },
+    {
+      "name": "a dense mozzarella pearl",
+      "max_kills": 1
+    }
+  ],
+  "weapon_cutting": [
+    {
+      "name": "a broken eggshell shard",
+      "max_kills": 1
+    },
+    {
+      "name": "a cheese-grater splinter",
+      "max_kills": 2
+    },
+    {
+      "name": "a twist-tie garrote",
+      "max_kills": 1
+    },
+    {
+      "name": "a jagged pickle chip",
+      "max_kills": 1
+    },
+    {
+      "name": "a shattered toothpick",
+      "max_kills": 1
+    },
+    {
+      "name": "a razor-thin carrot slice",
+      "max_kills": 1
+    },
+    {
+      "name": "a sardine-can pull tab",
+      "max_kills": 2
+    },
+    {
+      "name": "an aluminum-foil blade",
+      "max_kills": 1
+    },
+    {
+      "name": "a broken pretzel stick",
+      "max_kills": 1
+    },
+    {
+      "name": "a crystallized sugar edge",
+      "max_kills": 1
+    },
+    {
+      "name": "a shard of hard candy",
+      "max_kills": 2
+    },
+    {
+      "name": "a sharp parmesan rind",
+      "max_kills": 1
+    },
+    {
+      "name": "a broken jar-glass sliver",
+      "max_kills": 2
+    },
+    {
+      "name": "a serrated bottle-cap edge",
+      "max_kills": 1
+    },
+    {
+      "name": "a split almond shell",
+      "max_kills": 1
+    },
+    {
+      "name": "a celery-string garrote",
+      "max_kills": 1
+    },
+    {
+      "name": "a tortilla-chip shard",
+      "max_kills": 1
+    },
+    {
+      "name": "a dried mango-peel strip",
+      "max_kills": 1
+    },
+    {
+      "name": "a crisp scallion blade",
+      "max_kills": 1
+    },
+    {
+      "name": "a cracked ice-tray splinter",
+      "max_kills": 1
+    },
+    {
+      "name": "a hardened wonton-wrapper edge",
+      "max_kills": 1
+    },
+    {
+      "name": "a jagged citrus-zest strip",
+      "max_kills": 1
+    },
+    {
+      "name": "a snapped plastic-lid edge",
+      "max_kills": 2
+    },
+    {
+      "name": "a shaved coconut shard",
+      "max_kills": 1
+    },
+    {
+      "name": "a cracked pistachio-shell blade",
+      "max_kills": 1
+    },
+    {
+      "name": "a bread-bag plastic clip",
+      "max_kills": 1
+    },
+    {
+      "name": "a jagged foil-seal ring",
+      "max_kills": 1
+    },
+    {
+      "name": "a chipped saucer edge",
+      "max_kills": 2
+    }
+  ],
+  "weapon_piercing": [
+    {
+      "name": "a toothpick",
+      "max_kills": 1
+    },
+    {
+      "name": "a cocktail sword",
+      "max_kills": 1
+    },
+    {
+      "name": "a bent twist-tie spike",
+      "max_kills": 1
+    },
+    {
+      "name": "a splintered chopstick tip",
+      "max_kills": 1
+    },
+    {
+      "name": "a corn-cob holder prong",
+      "max_kills": 2
+    },
+    {
+      "name": "a bamboo skewer shard",
+      "max_kills": 2
+    },
+    {
+      "name": "a plastic-fork tine",
+      "max_kills": 1
+    },
+    {
+      "name": "a bag-clip tooth",
+      "max_kills": 1
+    },
+    {
+      "name": "a dried rosemary needle",
+      "max_kills": 1
+    },
+    {
+      "name": "a fish bone",
+      "max_kills": 1
+    },
+    {
+      "name": "a sharpened pretzel stick",
+      "max_kills": 1
+    },
+    {
+      "name": "a crab-leg tip",
+      "max_kills": 1
+    },
+    {
+      "name": "a broken thermometer tip",
+      "max_kills": 2
+    },
+    {
+      "name": "a shattered candy-cane point",
+      "max_kills": 1
+    },
+    {
+      "name": "a cocktail-umbrella splinter",
+      "max_kills": 1
+    },
+    {
+      "name": "a kebab-skewer point",
+      "max_kills": 2
+    },
+    {
+      "name": "a snapped popsicle-stick spike",
+      "max_kills": 1
+    },
+    {
+      "name": "a citrus-zester tooth",
+      "max_kills": 1
+    },
+    {
+      "name": "a party-platter bamboo pick",
+      "max_kills": 1
+    },
+    {
+      "name": "a sharpened baby-carrot tip",
+      "max_kills": 1
+    },
+    {
+      "name": "a cocktail-olive spear",
+      "max_kills": 1
+    },
+    {
+      "name": "a hard-shell lobster prong",
+      "max_kills": 2
+    },
+    {
+      "name": "a dried chili-stem needle",
+      "max_kills": 1
+    },
+    {
+      "name": "a broken clove spike",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen-pea-pod thorn",
+      "max_kills": 1
+    },
+    {
+      "name": "a foil-twist lance",
+      "max_kills": 1
+    }
+  ],
+  "weapon_projectile": [
+    {
+      "name": "a rubber-band slingshot",
+      "max_kills": 1
+    },
+    {
+      "name": "a popcorn-kernel launcher",
+      "max_kills": 1
+    },
+    {
+      "name": "a dried-rice blowgun",
+      "max_kills": 1
+    },
+    {
+      "name": "a pea shooter",
+      "max_kills": 1
+    },
+    {
+      "name": "a spring-loaded bread clip",
+      "max_kills": 2
+    },
+    {
+      "name": "a plastic-spoon catapult",
+      "max_kills": 2
+    },
+    {
+      "name": "a bean flicker",
+      "max_kills": 1
+    },
+    {
+      "name": "a pistachio-shell sling",
+      "max_kills": 1
+    },
+    {
+      "name": "a seed spitter",
+      "max_kills": 1
+    },
+    {
+      "name": "a crumb cannon",
+      "max_kills": 2
+    },
+    {
+      "name": "a grape-shot launcher",
+      "max_kills": 3
+    },
+    {
+      "name": "a toothpick crossbow",
+      "max_kills": 2
+    },
+    {
+      "name": "a peppercorn sling",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen-pea mortar",
+      "max_kills": 2
+    },
+    {
+      "name": "a cherry-pit sling",
+      "max_kills": 1
+    },
+    {
+      "name": "a chickpea sling",
+      "max_kills": 1
+    },
+    {
+      "name": "a dried-cranberry launcher",
+      "max_kills": 1
+    },
+    {
+      "name": "an olive-pit spitter",
+      "max_kills": 1
+    },
+    {
+      "name": "a straw dart-tube",
+      "max_kills": 2
+    },
+    {
+      "name": "a bean-sprout blowgun",
+      "max_kills": 1
+    },
+    {
+      "name": "a lentil popper",
+      "max_kills": 1
+    },
+    {
+      "name": "a caper catapult",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen-edamame launcher",
+      "max_kills": 2
+    },
+    {
+      "name": "a sesame-seed scattergun",
+      "max_kills": 1
+    },
+    {
+      "name": "a grape-tomato mortar",
+      "max_kills": 2
+    },
+    {
+      "name": "a bottle-cap frisbee",
+      "max_kills": 1
+    }
+  ],
+  "weapon_fire": [
+    {
+      "name": "a hot-sauce grenade",
+      "max_kills": 2
+    },
+    {
+      "name": "a sriracha packet bomb",
+      "max_kills": 2
+    },
+    {
+      "name": "a wasabi paste glob",
+      "max_kills": 1
+    },
+    {
+      "name": "a jalapeno-juice vial",
+      "max_kills": 1
+    },
+    {
+      "name": "a horseradish flask",
+      "max_kills": 1
+    },
+    {
+      "name": "a cayenne powder bomb",
+      "max_kills": 2
+    },
+    {
+      "name": "a ghost-pepper extract vial",
+      "max_kills": 3
+    },
+    {
+      "name": "a hot-mustard ampoule",
+      "max_kills": 2
+    },
+    {
+      "name": "a chili-oil dropper",
+      "max_kills": 1
+    },
+    {
+      "name": "a habanero extract needle",
+      "max_kills": 2
+    },
+    {
+      "name": "a cracked-pepper smoke bomb",
+      "max_kills": 1
+    },
+    {
+      "name": "a ginger-burn paste packet",
+      "max_kills": 1
+    },
+    {
+      "name": "a fermented kimchi grenade",
+      "max_kills": 2
+    },
+    {
+      "name": "a tabasco dropper",
+      "max_kills": 1
+    },
+    {
+      "name": "a ghost-chili paste packet",
+      "max_kills": 3
+    },
+    {
+      "name": "a scotch-bonnet oil vial",
+      "max_kills": 2
+    },
+    {
+      "name": "a blackened-garlic burn bomb",
+      "max_kills": 1
+    },
+    {
+      "name": "a chipotle paste grenade",
+      "max_kills": 2
+    },
+    {
+      "name": "a sambal oelek ampoule",
+      "max_kills": 1
+    },
+    {
+      "name": "a harissa burn flask",
+      "max_kills": 2
+    },
+    {
+      "name": "a chili-crisp jar bomb",
+      "max_kills": 2
+    },
+    {
+      "name": "a hot-honey dripper",
+      "max_kills": 1
+    },
+    {
+      "name": "a curry-paste flare",
+      "max_kills": 1
+    },
+    {
+      "name": "a pickled-jalapeno dart",
+      "max_kills": 1
+    },
+    {
+      "name": "a red-pepper flake pouch",
+      "max_kills": 1
+    }
+  ],
+  "weapon_cold": [
+    {
+      "name": "an ice-crystal spike",
+      "max_kills": 1
+    },
+    {
+      "name": "an icicle javelin",
+      "max_kills": 2
+    },
+    {
+      "name": "a frozen-grape mace",
+      "max_kills": 2
+    },
+    {
+      "name": "a mini ice-cube club",
+      "max_kills": 2
+    },
+    {
+      "name": "a frost-caked twist-tie whip",
+      "max_kills": 2
+    },
+    {
+      "name": "a dry-ice shard",
+      "max_kills": 2
+    },
+    {
+      "name": "a frozen-broth cube",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen-butter-pat blade",
+      "max_kills": 2
+    },
+    {
+      "name": "a freezer-burn crystal",
+      "max_kills": 1
+    },
+    {
+      "name": "a frost-rimed foil dart",
+      "max_kills": 1
+    },
+    {
+      "name": "a shaved-ice sling",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen-yogurt pellet",
+      "max_kills": 1
+    },
+    {
+      "name": "a frosted wire hook",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen-berry bola",
+      "max_kills": 2
+    },
+    {
+      "name": "a chill-pack gel pouch",
+      "max_kills": 2
+    },
+    {
+      "name": "a crystallized juice shard",
+      "max_kills": 1
+    },
+    {
+      "name": "a popsicle-stick frost shiv",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen carrot coin",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen olive-oil pellet",
+      "max_kills": 1
+    },
+    {
+      "name": "a frost-crusted bottle cap",
+      "max_kills": 1
+    },
+    {
+      "name": "a sub-zero foil spike",
+      "max_kills": 1
+    },
+    {
+      "name": "a frozen-pea-pod baton",
+      "max_kills": 1
+    },
+    {
+      "name": "a tiny ice-tray splinter",
+      "max_kills": 2
+    },
+    {
+      "name": "a glacier-cold spoon shard",
+      "max_kills": 2
+    },
+    {
+      "name": "a frost-packed snow-pea spear",
+      "max_kills": 1
+    }
+  ],
+  "weapon_chemical": [
+    {
+      "name": "a baking-soda bomb",
+      "max_kills": 2
+    },
+    {
+      "name": "a vinegar eyedropper",
+      "max_kills": 1
+    },
+    {
+      "name": "a lemon-juice squirter",
+      "max_kills": 1
+    },
+    {
+      "name": "a mold-spore grenade",
+      "max_kills": 2
+    },
+    {
+      "name": "a spoiled-milk vial",
+      "max_kills": 1
+    },
+    {
+      "name": "a fermented-juice bomb",
+      "max_kills": 2
+    },
+    {
+      "name": "a pickle-brine spritzer",
+      "max_kills": 1
+    },
+    {
+      "name": "a blue-cheese spore pod",
+      "max_kills": 2
+    },
+    {
+      "name": "a fermented-apple grenade",
+      "max_kills": 2
+    },
+    {
+      "name": "a lime-acid dropper",
+      "max_kills": 1
+    },
+    {
+      "name": "a kombucha-acid vial",
+      "max_kills": 1
+    },
+    {
+      "name": "an expired-ranch capsule",
+      "max_kills": 1
+    },
+    {
+      "name": "a blue-cheese mist bottle",
+      "max_kills": 2
+    },
+    {
+      "name": "a brown-guacamole spore pod",
+      "max_kills": 2
+    },
+    {
+      "name": "a sauerkraut-brine gun",
+      "max_kills": 1
+    },
+    {
+      "name": "a curdled-buttermilk vial",
+      "max_kills": 1
+    },
+    {
+      "name": "a vinegar-brine sprayer",
+      "max_kills": 1
+    },
+    {
+      "name": "a rotten-fruit enzyme vial",
+      "max_kills": 2
+    },
+    {
+      "name": "a mystery-juice ampoule",
+      "max_kills": 2
+    },
+    {
+      "name": "a sour-whey dart",
+      "max_kills": 1
+    },
+    {
+      "name": "a fermented-salsa popper",
+      "max_kills": 2
+    },
+    {
+      "name": "a gray-broth flask",
+      "max_kills": 2
+    },
+    {
+      "name": "a rotten-garlic oil dropper",
+      "max_kills": 1
+    },
+    {
+      "name": "a liquefied-spinach bomb",
+      "max_kills": 2
+    },
+    {
+      "name": "a mold-dusted crumb bomb",
+      "max_kills": 2
+    }
+  ],
+  "weapon_explosive": [
+    {
+      "name": "a pressurized soda-cap bomb",
+      "max_kills": 4
+    },
+    {
+      "name": "a Mentos-and-cola capsule",
+      "max_kills": 5
+    },
+    {
+      "name": "a bloated yogurt-cup mine",
+      "max_kills": 2
+    },
+    {
+      "name": "a baking-soda-and-vinegar vial",
+      "max_kills": 3
+    },
+    {
+      "name": "a carbonation grenade",
+      "max_kills": 2
+    },
+    {
+      "name": "an overpressured bottle-cap mine",
+      "max_kills": 2
+    },
+    {
+      "name": "a champagne-cork mortar",
+      "max_kills": 3
+    },
+    {
+      "name": "a fermented-pickle-jar bomb",
+      "max_kills": 4
+    },
+    {
+      "name": "a yeast-packet popper",
+      "max_kills": 2
+    },
+    {
+      "name": "a shaken-beer-can mine",
+      "max_kills": 3
+    },
+    {
+      "name": "a pressurized whipped-cream nozzle",
+      "max_kills": 2
+    },
+    {
+      "name": "a bloated sauce-packet bomb",
+      "max_kills": 2
+    },
+    {
+      "name": "a shaken-kombucha vial",
+      "max_kills": 3
+    },
+    {
+      "name": "a fizzing seltzer grenade",
+      "max_kills": 3
+    },
+    {
+      "name": "a bloated hummus-tub mine",
+      "max_kills": 3
+    },
+    {
+      "name": "a shaken-dressing ampoule",
+      "max_kills": 2
+    },
+    {
+      "name": "an overpressured kefir cap",
+      "max_kills": 3
+    },
+    {
+      "name": "a sealed kimchi-brine bomb",
+      "max_kills": 4
+    },
+    {
+      "name": "a ruptured juice-pouch mine",
+      "max_kills": 2
+    },
+    {
+      "name": "a popped biscuit-dough charge",
+      "max_kills": 3
+    },
+    {
+      "name": "a swollen tofu-pack mine",
+      "max_kills": 2
+    },
+    {
+      "name": "a fizzy ginger-beer bomb",
+      "max_kills": 3
+    },
+    {
+      "name": "a pressurized mustard packet",
+      "max_kills": 2
+    },
+    {
+      "name": "a fermented-salsa charge",
+      "max_kills": 3
+    },
+    {
+      "name": "a pressurized ketchup packet",
+      "max_kills": 2
+    }
+  ]
 }
