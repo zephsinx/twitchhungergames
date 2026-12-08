@@ -33,7 +33,7 @@
         "sets": ["weapon:0", "rival:0:1"]
       },
       {
-        "msg": "{0} dives into an empty egg carton and pulls the flap shut.",
+        "msg": "{0} dives into an egg carton and shuts the flap.",
         "tributes": 1
       },
       {
@@ -50,7 +50,7 @@
         "sets": ["ally:0:1"]
       },
       {
-        "msg": "{0} bolts with a fistful of twist-ties and a snapped rubber band.",
+        "msg": "{0} bolts with a fistful of twist-ties.",
         "tributes": 1
       },
       {
@@ -86,7 +86,7 @@
         "sets": ["rival:0:1"]
       },
       {
-        "msg": "{0} tears off a strip of aluminum foil and bends it into a buckler.",
+        "msg": "{0} folds an aluminum-foil buckler.",
         "tributes": 1
       },
       {
@@ -109,11 +109,11 @@
         "sets": ["ally:0:1", "ally:2:3"]
       },
       {
-        "msg": "{0} dives into a crinkled produce bag and vanishes in the rustling plastic.",
+        "msg": "{0} dives into a produce bag and vanishes.",
         "tributes": 1
       },
       {
-        "msg": "{0} squeezes under the rubber door gasket and finds a forgotten crumb stash.",
+        "msg": "{0} squeezes under the door gasket and finds crumbs.",
         "tributes": 1
       },
       {
@@ -173,7 +173,7 @@
         "tributes": 2
       },
       {
-        "msg": "{0} grabs {weapon_fire} from the condiment door rack and grins.",
+        "msg": "{0} grabs {weapon_fire} and grins.",
         "tributes": 1,
         "sets": ["weapon:0"]
       },
@@ -187,7 +187,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} and {1} bump heads reaching for {food_good}, glare, and split it down the middle.",
+        "msg": "{0} and {1} bump heads reaching for {food_good}, glare, and split the stash down the middle.",
         "tributes": 2,
         "sets": ["ally:0:1"]
       },
@@ -253,6 +253,58 @@
         "msg": "{0} and {1} snatch {food_good} off the top shelf and toss a decoy crumb at {2}.",
         "tributes": 3,
         "sets": ["ally:0:1"]
+      },
+      {
+        "msg": "{0} grabs {weapon_any} and bolts.",
+        "tributes": 1,
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} hides behind {container_any}.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} claims the butter dish.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} snatches a pile of {food_good} and runs.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} slides down a drip straight to {location_any}.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} retreats into the shadows of {location_any}.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} and {1} call a fast truce behind {container_any}.",
+        "tributes": 2,
+        "sets": ["ally:0:1"]
+      },
+      {
+        "msg": "{0} shoves {1} aside for {weapon_blunt}.",
+        "tributes": 2,
+        "sets": ["weapon:0", "rival:0:1"]
+      },
+      {
+        "msg": "{0} trips over a pea and keeps running.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} grabs a ketchup packet and sprints.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} steals {food_good} right out from under {1}.",
+        "tributes": 2,
+        "sets": ["rival:0:1"]
+      },
+      {
+        "msg": "{0} ducks under an overturned bottle cap.",
+        "tributes": 1
       }
     ],
     "fatal": [
@@ -264,13 +316,13 @@
         "order": -1
       },
       {
-        "msg": "{0} is flattened under a sliding clump of {food_neutral}.",
+        "msg": "{0} is flattened under a sliding pile of {food_neutral}.",
         "tributes": 1,
         "killed": [0],
         "killer": null
       },
       {
-        "msg": "{0} sprints blind into a deep pool of {liquid_bad} and goes under.",
+        "msg": "{0} sprints blind into {liquid_bad} and goes under.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -282,7 +334,7 @@
         "killer": null
       },
       {
-        "msg": "{0} is washed off the shelf by a sudden condensation surge from the top vent.",
+        "msg": "{0} gets swept away by a condensation surge.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -301,7 +353,7 @@
         "sets": ["weapon:0"]
       },
       {
-        "msg": "{0} corners {1} in {location_any} and finishes them with {weapon_cutting}.",
+        "msg": "{0} corners {1} near {location_any} and finishes them with {weapon_cutting}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
@@ -360,7 +412,7 @@
         "killer": [0]
       },
       {
-        "msg": "A loose bottle of {liquid_neutral} rolls across the glass shelf, flattening {0} and {1}.",
+        "msg": "A loose bottle of <<ketchup|mustard|salad dressing|soy sauce|BBQ sauce|salsa|wine vinegar>> rolls across the glass shelf, flattening {0} and {1}.",
         "tributes": 2,
         "killed": [0, 1],
         "killer": null,
@@ -439,7 +491,7 @@
         "sets": ["weapon:0"]
       },
       {
-        "msg": "{0} tries to leap across the gap to the door shelf and misses by an inch.",
+        "msg": "{0} leaps for the door shelf and misses.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -458,7 +510,7 @@
         "killer": [0]
       },
       {
-        "msg": "{0} slips into a pool of {hazard_slippery} and slides straight under a shifting milk jug.",
+        "msg": "{0} hits {hazard_slippery} and slides straight under a shifting milk jug.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -476,6 +528,69 @@
         "killed": [0, 1],
         "killer": null,
         "weight": 0.8
+      },
+      {
+        "msg": "{0} is flattened by a falling olive.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} slips on {hazard_slippery} and vanishes off the shelf.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} stabs {1} with {weapon_piercing}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} shoves {1} straight into {liquid_bad}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} clips {1} with {weapon_projectile}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} slashes {1} with {weapon_cutting} and keeps sprinting.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} blasts {1} off the shelf with {weapon_explosive}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} steps into {liquid_bad} and sinks.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} gets crushed under a shifting milk jug.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} pushes {1} into a rolling grape.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
       }
     ]
   },
@@ -498,7 +613,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} thaws frostbitten toes near the warm hum of the back motor vent.",
+        "msg": "{0} thaws frostbitten toes by the motor vent.",
         "tributes": 1
       },
       {
@@ -507,7 +622,7 @@
         "sets": ["ally:0:1"]
       },
       {
-        "msg": "{0} hollows out a bell-pepper core and turns it into a snug bunk.",
+        "msg": "{0} turns a bell-pepper core into a bunk.",
         "tributes": 1
       },
       {
@@ -524,7 +639,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} jams a toothpick flag into the lid of {container_any} and claims the shelf.",
+        "msg": "{0} jams a toothpick flag into the lid of <<a deli tub|a Tupperware|an egg carton|a takeout container>> and claims the shelf.",
         "tributes": 1
       },
       {
@@ -532,7 +647,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} collects {liquid_good} dripping off the rim of a chilled jug.",
+        "msg": "{0} collects {liquid_good} off a chilled jug.",
         "tributes": 1
       },
       {
@@ -554,7 +669,7 @@
         "sets": ["ally:0:1"]
       },
       {
-        "msg": "{0} scribbles their last will onto a damp napkin corner with ketchup.",
+        "msg": "{0} writes their will on a napkin in ketchup.",
         "tributes": 1
       },
       {
@@ -579,11 +694,11 @@
         "tributes": 1
       },
       {
-        "msg": "{0} hears the ice maker groan overhead and sprints clear of the chute.",
+        "msg": "{0} hears the ice maker rumble and bolts.",
         "tributes": 1
       },
       {
-        "msg": "{0} twists a paperclip and dental floss into a working grappling hook.",
+        "msg": "{0} crafts a grappling hook from dental floss.",
         "tributes": 1
       },
       {
@@ -597,7 +712,7 @@
         "sets": ["ally:0:1"]
       },
       {
-        "msg": "{0} wedges a pistachio shell onto their shoulder as makeshift pauldron armor.",
+        "msg": "{0} straps on pistachio-shell armor.",
         "tributes": 1
       },
       {
@@ -621,7 +736,7 @@
         "sets": ["ally:1:2"]
       },
       {
-        "msg": "{0} finds {weapon_cutting} tucked under a loose foil lid in {location_any}.",
+        "msg": "{0} finds {weapon_cutting} tucked under a loose foil lid near {location_any}.",
         "tributes": 1,
         "sets": ["weapon:0"]
       },
@@ -654,12 +769,12 @@
         "tributes": 2
       },
       {
-        "msg": "{0} pries {weapon_projectile} free from a tangled produce tie in {location_any}.",
+        "msg": "{0} pries {weapon_projectile} free from a tangled produce tie by {location_any}.",
         "tributes": 1,
         "sets": ["weapon:0"]
       },
       {
-        "msg": "{0} uses a shiny foil scrap to flash sunlight signals at {1} across the shelves.",
+        "msg": "{0} uses a shiny foil scrap to flash fridge-light signals at {1} across the shelves.",
         "tributes": 2,
         "sets": ["ally:0:1"]
       },
@@ -682,7 +797,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} tests the balance of {0_weapon} on a stack of {food_neutral} behind {container_any}.",
+        "msg": "{0} checks over {0_weapon} behind {container_any} before moving on.",
         "tributes": 1,
         "requires": "hasWeapon"
       },
@@ -693,18 +808,18 @@
         "sets": ["rival:0:1"]
       },
       {
-        "msg": "{0} slips behind {1} in {location_any} and lifts {1_weapon} clean out of their belt.",
+        "msg": "{0} slips behind {1} near {location_any} and lifts {1_weapon} clean out of their belt.",
         "tributes": 2,
         "requires": "targetWeapon",
         "sets": ["stealWeapon:0:1", "rival:0:1"]
       },
       {
-        "msg": "{0} and {1} split a fresh haul of {food_good} in {location_any}, keeping their alliance tight.",
+        "msg": "{0} and {1} split a haul of {food_good} near {location_any}, keeping their alliance tight.",
         "tributes": 2,
         "requires": "allies"
       },
       {
-        "msg": "{0} pulls {1} back from a slick patch of {hazard_slippery} before {1} can slide off the rack.",
+        "msg": "{0} pulls {1} clear of {hazard_slippery} before {1} can slide off the rack.",
         "tributes": 2,
         "requires": "allies"
       },
@@ -719,9 +834,71 @@
         "requires": "rivals"
       },
       {
-        "msg": "{0} lends {0_weapon} to {1} to pry open {container_any}, and they split a stash of {food_good} inside.",
+        "msg": "{0} covers {1} with {0_weapon} while {1} raids {container_any}, and they split a stash of {food_good} inside.",
         "tributes": 2,
         "requires": "alliesAndWeapon"
+      },
+      {
+        "msg": "{0} scouts {location_any} for crumbs.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} naps inside a bread bag.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} stares into the crisper. It stares back.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} finds an expiration date from 2019 and panics.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} befriends {creature_insect}.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} reads an old fortune slip and frowns.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} hides from footsteps behind {container_any}.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} scavenges {food_good} near {location_any}.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} picks up {weapon_any} by {container_any}.",
+        "tributes": 1,
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} and {1} team up near {location_any}.",
+        "tributes": 2,
+        "sets": ["ally:0:1"]
+      },
+      {
+        "msg": "{0} and {1} argue over the best shelf.",
+        "tributes": 2,
+        "sets": ["rival:0:1"]
+      },
+      {
+        "msg": "{0} cleans {0_weapon} on a napkin scrap.",
+        "tributes": 1,
+        "requires": "hasWeapon"
+      },
+      {
+        "msg": "{0} and {1} share {food_good} behind {container_any}.",
+        "tributes": 2,
+        "requires": "allies"
+      },
+      {
+        "msg": "{0} glares at their rival {1} across {location_any}.",
+        "tributes": 2,
+        "requires": "rivals"
       }
     ],
     "fatal": [
@@ -770,7 +947,7 @@
         "killer": null
       },
       {
-        "msg": "{0} gets scooped up with a handful of {food_good} when the fridge door opens for lunch.",
+        "msg": "{0} gets scooped out for lunch with {food_good}.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -782,7 +959,7 @@
         "killer": null
       },
       {
-        "msg": "{0} is inside {container_any} when a shifting jar knocks the lid shut tight.",
+        "msg": "{0} is inside <<a deli tub|a Tupperware|an egg carton|a takeout container>> when a shifting jar knocks the lid shut tight.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -809,7 +986,7 @@
         "weight": 0.8
       },
       {
-        "msg": "{0} hides inside {container_any} to ambush {1}, not realizing {1} saw them climb in and wedged the lid shut.",
+        "msg": "{0} hides inside <<a deli tub|a Tupperware|an egg carton|a takeout container>> to ambush {1}, not realizing {1} saw them climb in and wedged the lid shut.",
         "tributes": 2,
         "killed": [0],
         "killer": [1]
@@ -866,7 +1043,7 @@
         "killer": [0]
       },
       {
-        "msg": "{0} tries to jump onto a shifting soda can and gets rolled flat against the back wall.",
+        "msg": "{0} gets rolled flat by a shifting soda can.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -892,14 +1069,14 @@
         "killer": null
       },
       {
-        "msg": "{0} puts {0_weapon} to work in {location_any}, dropping {1} before they can scramble behind {container_any}.",
+        "msg": "{0} puts {0_weapon} to work near {location_any}, dropping {1} before they can scramble behind {container_any}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
         "requires": "hasWeapon"
       },
       {
-        "msg": "{0} swings {0_weapon} at {1} so hard the handle snaps, taking {1} straight over the wire rack.",
+        "msg": "{0} finishes {1} with {0_weapon}, wrecking it in the scramble and losing it over the wire rack.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
@@ -923,7 +1100,7 @@
         "sets": ["clearRival:0:1"]
       },
       {
-        "msg": "{0} hunts down their rival {1} with {0_weapon} and ends the feud in {location_any}.",
+        "msg": "{0} hunts down their rival {1} with {0_weapon} and ends the feud by {location_any}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
@@ -937,6 +1114,84 @@
         "killer": [0],
         "requires": "targetWeapon",
         "sets": ["stealWeapon:0:1"]
+      },
+      {
+        "msg": "{0} opens the wrong Tupperware.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} licks a frosted rail and stays there.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} is crushed by a falling jar lid.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} slips on {hazard_slippery} and tumbles two shelves down.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} skewers {1} with {weapon_piercing}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} knocks {1} off the rack with {weapon_blunt}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} douses {1} with {weapon_chemical}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} scorches {1} with {weapon_fire}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} freezes {1} solid with {weapon_cold}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} and {1} fight over {location_any}. {0} wins.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} finishes {1} with {0_weapon}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "requires": "hasWeapon"
+      },
+      {
+        "msg": "{0} shoves their rival {1} off the shelf.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "requires": "rivals",
+        "sets": ["clearRival:0:1"]
       }
     ]
   },
@@ -946,7 +1201,7 @@
     "color": "#1a1a4e",
     "nonfatal": [
       {
-        "msg": "{0} jolts awake when the compressor coughs and rattles every jar on the shelf.",
+        "msg": "{0} jolts awake as the compressor roars.",
         "tributes": 1
       },
       {
@@ -964,11 +1219,11 @@
         "sets": ["ally:0:1"]
       },
       {
-        "msg": "{0} watches their breath fog in the dark and counts the compressor cycles.",
+        "msg": "{0} watches their breath fog in the dark.",
         "tributes": 1
       },
       {
-        "msg": "{0} dreams of a warm kitchen counter and wakes up shivering against the milk jug.",
+        "msg": "{0} dreams of a warm kitchen counter.",
         "tributes": 1
       },
       {
@@ -991,11 +1246,11 @@
         "sets": ["weapon:0"]
       },
       {
-        "msg": "{0} freezes in the dark as something heavy drags itself across the lid of {container_any}.",
+        "msg": "{0} freezes in the dark as something heavy drags itself across <<a deli tub|a Tupperware|an egg carton|a leftover pizza box>>.",
         "tributes": 1
       },
       {
-        "msg": "{0} counts {food_neutral} in the dark to stop their teeth from chattering.",
+        "msg": "{0} counts dry rice grains in the dark to stop their teeth from chattering.",
         "tributes": 1
       },
       {
@@ -1013,7 +1268,7 @@
         "sets": ["ally:0:1"]
       },
       {
-        "msg": "{0} curls up clutching their stomach after snacking on {food_bad} earlier.",
+        "msg": "{0} regrets eating {food_bad} earlier.",
         "tributes": 1
       },
       {
@@ -1029,7 +1284,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} and {1} keep each other awake trading ghost stories about what lives in {location_any}.",
+        "msg": "{0} and {1} keep each other awake trading ghost stories about what lives around {location_any}.",
         "tributes": 2,
         "sets": ["ally:0:1"]
       },
@@ -1079,7 +1334,7 @@
         "sets": ["ally:0:1"]
       },
       {
-        "msg": "{0} pulls a loose lettuce leaf over themselves like a damp blanket in {location_any}.",
+        "msg": "{0} pulls a loose lettuce leaf over themselves like a damp blanket near {location_any}.",
         "tributes": 1
       },
       {
@@ -1110,7 +1365,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} wedges a pickle chip under the lid of {container_any} so it cannot lock them inside overnight.",
+        "msg": "{0} wedges a pickle chip under the lid of <<a deli tub|a Tupperware|a takeout container|the butter dish>> so it cannot lock them inside overnight.",
         "tributes": 1
       },
       {
@@ -1160,10 +1415,64 @@
         "requires": "rivals"
       },
       {
-        "msg": "{0} and {1} call a shivering midnight truce when a freezing gust sweeps out of {hazard_cold}.",
+        "msg": "{0} and {1} call a shivering midnight truce when a freezing gust sweeps across {location_any}.",
         "tributes": 2,
         "requires": "rivals",
         "sets": ["clearRival:0:1"]
+      },
+      {
+        "msg": "{0} shivers behind {container_any} until dawn.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} hears something breathing inside the crisper.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} sleeps inside a folded napkin.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} loses track of their boots in the dark.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} listens to condensation drip all night.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} finds {weapon_any} in the dark.",
+        "tributes": 1,
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} and {1} huddle for warmth behind {container_any}.",
+        "tributes": 2,
+        "sets": ["ally:0:1"]
+      },
+      {
+        "msg": "{0} and {1} trade watch shifts by {location_any}.",
+        "tributes": 2,
+        "sets": ["ally:0:1"]
+      },
+      {
+        "msg": "{0} snores loud enough to rattle the pickle jar.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} clutches {0_weapon} and refuses to sleep.",
+        "tributes": 1,
+        "requires": "hasWeapon"
+      },
+      {
+        "msg": "{0} keeps watch while their ally {1} sleeps.",
+        "tributes": 2,
+        "requires": "allies"
+      },
+      {
+        "msg": "{0} steals {food_good} from their rival {1} overnight.",
+        "tributes": 2,
+        "requires": "rivals"
       }
     ],
     "fatal": [
@@ -1188,19 +1497,19 @@
         "killer": [0]
       },
       {
-        "msg": "{0} curls up too close to the back vent and freezes solid before morning.",
+        "msg": "{0} freezes solid beside the back vent.",
         "tributes": 1,
         "killed": [0],
         "killer": null
       },
       {
-        "msg": "{0} wanders off to check a noise in {location_any} and is dragged into the shadows by {creature_mold}.",
+        "msg": "{0} wanders off to check a noise near {location_any} and gets pulled under by a creeping mold colony.",
         "tributes": 1,
         "killed": [0],
         "killer": null
       },
       {
-        "msg": "{0} rolls over in their sleep and tumbles straight off the top wire rack.",
+        "msg": "{0} rolls off the top rack in their sleep.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -1226,7 +1535,7 @@
         "killer": null
       },
       {
-        "msg": "{0} eats {food_bad} in the dark, mistaking it for crumbs, and does not survive the night.",
+        "msg": "{0} takes a bite of {food_bad} in the dark, mistaking it for crumbs, and does not survive the night.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -1290,7 +1599,7 @@
         "killer": null
       },
       {
-        "msg": "{0} blasts {1} out of their hiding spot in {location_any} with {weapon_cold}.",
+        "msg": "{0} drives {1} out of their hiding spot near {location_any} with {weapon_cold}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
@@ -1303,7 +1612,7 @@
         "killer": [0, 1, 2]
       },
       {
-        "msg": "{0} mistakes a drip of {liquid_bad} for water in the pitch dark and drinks deep.",
+        "msg": "{0} drinks {liquid_bad} in the dark by mistake.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -1361,11 +1670,75 @@
         "sets": ["clearRival:0:1"]
       },
       {
-        "msg": "{0} slips into {1}'s camp to steal {1_weapon}, wakes {1}, and catches {1_weapon} straight to the ribs.",
+        "msg": "{0} slips into {1}'s camp to steal {1_weapon}, wakes {1}, and takes the full brunt of it.",
         "tributes": 2,
         "killed": [0],
         "killer": [1],
         "requires": "targetWeapon"
+      },
+      {
+        "msg": "{0} succumbs to the freezer draft overnight.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} sleepwalks straight into {liquid_bad}.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} steps off the shelf in the pitch black.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} gets flattened by a shifting jar overnight.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} ambushes {1} in the dark with {weapon_cutting}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} slips {weapon_chemical} into {1}'s bedroll.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} shoves a sleeping {1} off the wire rack.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} blasts {1}'s camp with {weapon_explosive}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} catches {1} asleep and ends it with {0_weapon}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "requires": "hasWeapon"
+      },
+      {
+        "msg": "{0} betrays their sleeping ally {1} before dawn.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "requires": "allies",
+        "sets": ["clearAlly:0:1"]
       }
     ]
   },
@@ -1426,7 +1799,7 @@
           "tributes": 3
         },
         {
-          "msg": "{0} burrows straight into a warm dinner roll and refuses to budge.",
+          "msg": "{0} burrows into a warm dinner roll and stays put.",
           "tributes": 1
         },
         {
@@ -1494,7 +1867,7 @@
           "killer": null
         },
         {
-          "msg": "{0} skewers {1} across the noodle tray with a splintered takeout chopstick.",
+          "msg": "{0} skewers {1} with a splintered takeout chopstick.",
           "tributes": 2,
           "killed": [1],
           "killer": [0]
@@ -1506,7 +1879,7 @@
           "killer": [0, 1, 2]
         },
         {
-          "msg": "{0} shoves {1} straight off the plate rim into the steaming gravy.",
+          "msg": "{0} shoves {1} off the plate into steaming gravy.",
           "tributes": 2,
           "killed": [1],
           "killer": [0]
@@ -1532,13 +1905,13 @@
           "weight": 0.5
         },
         {
-          "msg": "{0} slips off the spoon handle straight into the scalding soup.",
+          "msg": "{0} slips off a spoon handle into scalding soup.",
           "tributes": 1,
           "killed": [0],
           "killer": null
         },
         {
-          "msg": "{0} gets trampled flat in the stampede toward the warm bread basket.",
+          "msg": "{0} gets trampled rushing the warm bread basket.",
           "tributes": 1,
           "killed": [0],
           "killer": null
@@ -1570,7 +1943,7 @@
           "weight": 0.65
         },
         {
-          "msg": "{0} slams {weapon_any} into {1} beside the lasagna pan and kicks them into the oil pool.",
+          "msg": "{0} turns {weapon_any} on {1} beside the lasagna pan and kicks them into the oil pool.",
           "tributes": 2,
           "killed": [1],
           "killer": [0],
@@ -1643,7 +2016,7 @@
           "tributes": 1
         },
         {
-          "msg": "{0} tunnels into a fresh sourdough loaf and claims an entire crumb fortress.",
+          "msg": "{0} tunnels into a sourdough loaf and claims it.",
           "tributes": 1
         },
         {
@@ -1652,7 +2025,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} scoops up {weapon_any} that bounced out of a torn grocery sack.",
+          "msg": "{0} grabs {weapon_any} from a torn grocery sack.",
           "tributes": 1,
           "sets": ["weapon:0"]
         },
@@ -1666,7 +2039,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} fills a bottle cap with fresh {food_good} while everyone else dodges rolling oranges.",
+          "msg": "{0} fills a bottle cap with {food_good} while everyone else dodges rolling oranges.",
           "tributes": 1
         },
         {
@@ -1679,7 +2052,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} climbs a baby carrot like a watchtower and scouts the whole shelf.",
+          "msg": "{0} climbs a baby carrot to scout the shelf.",
           "tributes": 1
         },
         {
@@ -1711,7 +2084,7 @@
           "sets": ["rival:0:1"]
         },
         {
-          "msg": "{0} grabs {weapon_piercing} from a wooden skewer pack tossed onto the shelf.",
+          "msg": "{0} grabs {weapon_piercing} from a tossed skewer pack.",
           "tributes": 1,
           "sets": ["weapon:0"]
         },
@@ -1750,7 +2123,7 @@
           "killer": null
         },
         {
-          "msg": "{0} shoves {1} straight into the path of a rolling Honeycrisp apple.",
+          "msg": "{0} shoves {1} into a rolling Honeycrisp apple.",
           "tributes": 2,
           "killed": [1],
           "killer": [0]
@@ -1980,7 +2353,7 @@
           "sets": ["weapon:0"]
         },
         {
-          "msg": "{0} holds a heavy Tupperware corner propped up with {0_weapon} so {1} can grab {food_good} and roll clear.",
+          "msg": "{0} stands guard with {0_weapon} while {1} grabs {food_good} from a warm Tupperware and rolls clear.",
           "tributes": 2,
           "requires": "alliesAndWeapon"
         }
@@ -2104,7 +2477,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} uses {0_weapon} to pry the lid off {1}'s hideout and finish them on the spot.",
+          "msg": "{0} flushes {1} out of a meal-prep tub and finishes them on the spot with {0_weapon}.",
           "tributes": 2,
           "killed": [1],
           "killer": [0],
@@ -2197,7 +2570,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} pries {weapon_piercing} out of a glazed ham and sprints for cover.",
+          "msg": "{0} pries {weapon_piercing} out of a glazed ham.",
           "tributes": 1,
           "sets": ["weapon:0"]
         },
@@ -2227,7 +2600,7 @@
           "sets": ["ally:0:1", "ally:2:3"]
         },
         {
-          "msg": "{0} hides inside a hollowed-out deviled-egg white while footsteps rush past.",
+          "msg": "{0} hides inside a hollowed-out deviled egg.",
           "tributes": 1
         },
         {
@@ -2238,7 +2611,7 @@
       ],
       "fatal": [
         {
-          "msg": "{0} slips off the ladle rim and drowns in the gravy boat.",
+          "msg": "{0} slips off the ladle into the gravy boat.",
           "tributes": 1,
           "killed": [0],
           "killer": null
@@ -2276,7 +2649,7 @@
           "weight": 0.65
         },
         {
-          "msg": "{0} wedges {1} inside a hollowed-out fruitcake. Nothing escapes the fruitcake.",
+          "msg": "{0} wedges {1} inside a fruitcake. Nothing escapes the fruitcake.",
           "tributes": 2,
           "killed": [1],
           "killer": [0]
@@ -2384,7 +2757,7 @@
           "tributes": 1
         },
         {
-          "msg": "{0} surfs a cresting wave of meltwater on an overturned bottle cap.",
+          "msg": "{0} surfs the meltwater on an overturned bottle cap.",
           "tributes": 1
         },
         {
@@ -2401,7 +2774,7 @@
           "tributes": 1
         },
         {
-          "msg": "{0} paddles across the rising shelf pool on a soggy waffle shard.",
+          "msg": "{0} paddles across the shelf on a waffle shard.",
           "tributes": 1
         },
         {
@@ -2409,7 +2782,7 @@
           "tributes": 1
         },
         {
-          "msg": "{0} pole-vaults across a rushing defrost channel using a popsicle stick.",
+          "msg": "{0} pole-vaults a defrost channel with a popsicle stick.",
           "tributes": 1
         },
         {
@@ -2422,7 +2795,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} rides out the thaw inside a floating plastic TV-dinner tray.",
+          "msg": "{0} rides out the thaw in a TV-dinner tray.",
           "tributes": 1
         },
         {
@@ -2554,7 +2927,7 @@
           "weight": 0.65
         },
         {
-          "msg": "{0} swings {weapon_cold} at {1} on a slick ice shelf, knocking {1} straight into the defrost drain.",
+          "msg": "{0} hits {1} with {weapon_cold} on a slick ice shelf, knocking {1} straight into the defrost drain.",
           "tributes": 2,
           "killed": [1],
           "killer": [0],
@@ -2594,7 +2967,7 @@
           "sets": ["weapon:0"]
         },
         {
-          "msg": "{0} uses {0_weapon} to pry {1}'s fingers off the dry ledge above the meltwater.",
+          "msg": "{0} forces {1} off the dry ledge above the meltwater using {0_weapon}.",
           "tributes": 2,
           "killed": [1],
           "killer": [0],
@@ -2650,7 +3023,7 @@
           "tributes": 1
         },
         {
-          "msg": "{0} hugs the sticky label of {container_any} until the condiment surge drains off the edge.",
+          "msg": "{0} hugs the sticky label of <<the pickle jar|the mustard jar|the mayo jar|the salsa jar>> until the condiment surge drains off the edge.",
           "tributes": 1
         },
         {
@@ -2663,7 +3036,7 @@
           "tributes": 1
         },
         {
-          "msg": "{0} holds their breath, ducks under a rolling glaze of {liquid_neutral}, and pops up on the far side.",
+          "msg": "{0} holds their breath, ducks under a rolling wave of {liquid_neutral}, and pops up on the far side.",
           "tributes": 1
         },
         {
@@ -2672,7 +3045,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} snags {weapon_fire} from a burst sauce packet riding the flood.",
+          "msg": "{0} snags {weapon_fire} from a floating sauce packet.",
           "tributes": 1,
           "sets": ["weapon:0"]
         },
@@ -2691,7 +3064,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} scoops {weapon_blunt} off a floating pickle chip as it drifts past.",
+          "msg": "{0} scoops {weapon_blunt} off a drifting pickle chip.",
           "tributes": 1,
           "sets": ["weapon:0"]
         },
@@ -2770,7 +3143,7 @@
           "killer": [0]
         },
         {
-          "msg": "{0} trips {1} directly under a pouring bottle of {liquid_neutral}.",
+          "msg": "{0} trips {1} directly under a pouring bottle of <<ketchup|mustard|salad dressing|soy sauce|BBQ sauce|teriyaki glaze|worcestershire sauce>>.",
           "tributes": 2,
           "killed": [1],
           "killer": [0]
@@ -2789,7 +3162,7 @@
           "killer": null
         },
         {
-          "msg": "{0} is flattened flat when the glass salsa jar finally topples over.",
+          "msg": "{0} is flattened by a toppling salsa jar.",
           "tributes": 1,
           "killed": [0],
           "killer": null
@@ -2988,7 +3361,7 @@
           "killer": null
         },
         {
-          "msg": "{0} notices the white fuzz creeping up their ankles way too late.",
+          "msg": "{0} notices white fuzz creeping up their ankles too late.",
           "tributes": 1,
           "killed": [0],
           "killer": null
@@ -3123,7 +3496,7 @@
           "tributes": 1
         },
         {
-          "msg": "{0} curls into a ball next to {food_neutral} and gets completely ignored.",
+          "msg": "{0} curls up next to {food_neutral} and gets ignored.",
           "tributes": 1
         },
         {
@@ -3136,7 +3509,7 @@
           "tributes": 1
         },
         {
-          "msg": "{0} sprints across the open shelf between two sweeping finger shadows.",
+          "msg": "{0} sprints between two sweeping finger shadows.",
           "tributes": 1
         },
         {
@@ -3199,13 +3572,13 @@
           "killer": null
         },
         {
-          "msg": "{0} is flattened when the reaching palm knocks the pickle jar sideways.",
+          "msg": "{0} is flattened by a knocked-over pickle jar.",
           "tributes": 1,
           "killed": [0],
           "killer": null
         },
         {
-          "msg": "{0} shoves {1} out of cover right into the sweeping palm's path.",
+          "msg": "{0} shoves {1} straight into the sweeping palm.",
           "tributes": 2,
           "killed": [1],
           "killer": [0]
@@ -3268,7 +3641,7 @@
           "weight": 0.8
         },
         {
-          "msg": "{0} hides inside the exact snack container the human reached in for.",
+          "msg": "{0} hides inside the exact snack tub the human wanted.",
           "tributes": 1,
           "killed": [0],
           "killer": null
@@ -3417,7 +3790,7 @@
           "tributes": 1
         },
         {
-          "msg": "{0} hacks a gravy tendril off their ally {1}'s ankle with {0_weapon} and hauls them onto the top rack.",
+          "msg": "{0} drives a gravy tendril off their ally {1} with {0_weapon} and hauls them onto the top rack.",
           "tributes": 2,
           "requires": "alliesAndWeapon"
         }
@@ -3430,7 +3803,7 @@
           "killer": null
         },
         {
-          "msg": "{0} gets folded cleanly into the seventh layer of the ancient lasagna.",
+          "msg": "{0} gets folded into the seventh layer of ancient lasagna.",
           "tributes": 1,
           "killed": [0],
           "killer": null
@@ -3539,7 +3912,7 @@
           "weight": 0.75
         },
         {
-          "msg": "{0} pins {1}'s cloak to the shelf with {0_weapon} and leaves them for the creeping lasagna.",
+          "msg": "{0} corners {1} with {0_weapon} and leaves them in the path of the creeping lasagna.",
           "tributes": 2,
           "killed": [1],
           "killer": [0],
@@ -3578,11 +3951,11 @@
           "tributes": 1
         },
         {
-          "msg": "{0} scoops up softened {food_good} from a sweating tub before it spoils.",
+          "msg": "{0} scoops a stash of {food_good} from a sweating tub before it spoils.",
           "tributes": 1
         },
         {
-          "msg": "{0} navigates the entire middle shelf blind using old breadcrumb markers.",
+          "msg": "{0} navigates the middle shelf blind by breadcrumb markers.",
           "tributes": 1
         },
         {
@@ -3609,7 +3982,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} feels around the dark rack and comes up holding {weapon_any}.",
+          "msg": "{0} gropes the dark rack and finds {weapon_any}.",
           "tributes": 1,
           "sets": ["weapon:0"]
         },
@@ -3777,7 +4150,7 @@
           "sets": ["weapon:0"]
         },
         {
-          "msg": "{0} hears {1} fumbling past in the dark and swings {0_weapon} straight into them.",
+          "msg": "{0} hears {1} fumbling past in the dark and ambushes them with {0_weapon}.",
           "tributes": 2,
           "killed": [1],
           "killer": [0],
@@ -3847,7 +4220,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} grabs {weapon_cutting} that shook loose from under a scrubbed condiment tray.",
+          "msg": "{0} grabs {weapon_cutting} shaken loose under a condiment tray.",
           "tributes": 1,
           "sets": ["weapon:0"]
         },
@@ -3961,7 +4334,7 @@
           "killer": null
         },
         {
-          "msg": "{0} trips {1} directly in front of the sweeping yellow sponge.",
+          "msg": "{0} trips {1} in front of the yellow sponge.",
           "tributes": 2,
           "killed": [1],
           "killer": [0]
@@ -4014,7 +4387,7 @@
           "sets": ["weapon:0"]
         },
         {
-          "msg": "{0} pins {1} to the shelf glass with {0_weapon} right as the giant sponge bears down.",
+          "msg": "{0} holds {1} at bay with {0_weapon} right as the giant sponge bears down.",
           "tributes": 2,
           "killed": [1],
           "killer": [0],
@@ -4041,7 +4414,7 @@
           "sets": ["weapon:0"]
         },
         {
-          "msg": "{0} chips a stash of frozen {food_good} loose from a frost-rimed shelf seam.",
+          "msg": "{0} chips {food_good} loose from a frosted seam.",
           "tributes": 1
         },
         {
@@ -4063,7 +4436,7 @@
           "sets": ["ally:0:1"]
         },
         {
-          "msg": "{0} crawls inside a foil-lined frozen-burrito wrapper to block the freezing draft.",
+          "msg": "{0} hides inside a foil frozen-burrito wrapper.",
           "tributes": 1
         },
         {
@@ -4143,7 +4516,7 @@
           "killer": null
         },
         {
-          "msg": "{0} is flattened under a sliding stack of frozen dinner boxes.",
+          "msg": "{0} is flattened under sliding frozen dinner boxes.",
           "tributes": 1,
           "killed": [0],
           "killer": null
@@ -4161,7 +4534,7 @@
           "killer": null
         },
         {
-          "msg": "{0} is buried under a roaring avalanche from the overflowing ice-cube bin.",
+          "msg": "{0} is buried under an ice-cube bin avalanche.",
           "tributes": 1,
           "killed": [0],
           "killer": null
@@ -4205,7 +4578,7 @@
           "killer": null
         },
         {
-          "msg": "{0} swipes {1}'s foil wrap and leaves them stranded in {hazard_cold}.",
+          "msg": "{0} swipes {1}'s foil wrap in {hazard_cold}.",
           "tributes": 2,
           "killed": [1],
           "killer": [0]
@@ -4237,7 +4610,7 @@
           "weight": 0.65
         },
         {
-          "msg": "{0} spears {1} across an ice tray with {weapon_cold} and kicks them into the frost drift.",
+          "msg": "{0} strikes {1} across an ice tray with {weapon_cold} and kicks them into the frost drift.",
           "tributes": 2,
           "killed": [1],
           "killer": [0],
@@ -4251,7 +4624,7 @@
           "weight": 0.65
         },
         {
-          "msg": "{0} cracks the frost ledge beneath {1} with {0_weapon}, dropping {1} straight into {hazard_cold}.",
+          "msg": "{0} drives {1} back with {0_weapon} until {1} slips straight into {hazard_cold}.",
           "tributes": 2,
           "killed": [1],
           "killer": [0],
@@ -4282,7 +4655,7 @@
         "tributes": 2
       },
       {
-        "msg": "{0} throws {weapon_projectile} at {1} from behind {container_any}, missing by an inch.",
+        "msg": "{0} fires {weapon_projectile} at {1} and misses by an inch.",
         "tributes": 2
       },
       {
@@ -4290,11 +4663,11 @@
         "tributes": 2
       },
       {
-        "msg": "{0} and {1} wrestle beside {container_any} until a rolling jar forces them apart.",
+        "msg": "{0} and {1} wrestle until a jar splits them up.",
         "tributes": 2
       },
       {
-        "msg": "{0} slashes at {1} with {weapon_cutting}, slicing open a nearby produce bag instead.",
+        "msg": "{0} slashes at {1} with {weapon_cutting}, slicing a bag instead.",
         "tributes": 2
       },
       {
@@ -4302,7 +4675,7 @@
         "tributes": 2
       },
       {
-        "msg": "{0} hurls {weapon_fire} toward {1}, who dives behind the ketchup bottle in time.",
+        "msg": "{0} hurls {weapon_fire} at {1}, who dives behind the ketchup.",
         "tributes": 2
       },
       {
@@ -4310,7 +4683,7 @@
         "tributes": 2
       },
       {
-        "msg": "{0} corners {1} in {location_any}, but {1} flips a butter dish between them and slips out.",
+        "msg": "{0} corners {1} near {location_any}, but {1} flips a butter dish between them and slips out.",
         "tributes": 2
       },
       {
@@ -4322,7 +4695,7 @@
         "tributes": 2
       },
       {
-        "msg": "{0} lobs {weapon_chemical} across {location_any}, forcing {1} to scramble behind a jar.",
+        "msg": "{0} lobs {weapon_chemical}, forcing {1} behind a jar.",
         "tributes": 2
       },
       {
@@ -4338,7 +4711,7 @@
         "tributes": 2
       },
       {
-        "msg": "{0} lunges at {1} with {0_weapon} across {location_any}, clipping {container_any} as {1} rolls clear.",
+        "msg": "{0} strikes at {1} with {0_weapon} across {location_any}, hitting {container_any} as {1} rolls clear.",
         "tributes": 2,
         "requires": "hasWeapon"
       },
@@ -4354,7 +4727,24 @@
         "requires": "rivals"
       },
       {
-        "msg": "{0}, {1}, and {2} end up in a three-way standoff in {location_any}, nobody moving first.",
+        "msg": "{0} and {1} circle each other on the wire rack.",
+        "tributes": 2
+      },
+      {
+        "msg": "{0} ducks behind {container_any} as {1} lunges past.",
+        "tributes": 2
+      },
+      {
+        "msg": "{0} and {1} trade blows across the butter dish.",
+        "tributes": 2
+      },
+      {
+        "msg": "{0} drives {1} back with {0_weapon}.",
+        "tributes": 2,
+        "requires": "hasWeapon"
+      },
+      {
+        "msg": "{0}, {1}, and {2} end up in a three-way standoff around {location_any}, nobody moving first.",
         "tributes": 3
       },
       {
@@ -4366,7 +4756,7 @@
         "tributes": 3
       },
       {
-        "msg": "{0} lobs {weapon_projectile} between {1} and {2}, breaking up their brief truce.",
+        "msg": "{0} fires {weapon_projectile} between {1} and {2}, breaking their truce.",
         "tributes": 3
       },
       {
@@ -4390,13 +4780,13 @@
         "killer": [0]
       },
       {
-        "msg": "{0} slams {weapon_blunt} down on {1} before they can scramble past {container_any}.",
+        "msg": "{0} slams {weapon_blunt} onto {1} beside {container_any}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0]
       },
       {
-        "msg": "{0} sweeps {1}'s legs on {hazard_slippery} and finishes them with {weapon_cutting}.",
+        "msg": "{0} sweeps {1} on {hazard_slippery} and finishes them with {weapon_cutting}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0]
@@ -4426,7 +4816,7 @@
         "killer": [0]
       },
       {
-        "msg": "{0} catches {1} crossing {location_any} and drops a jar lid onto them.",
+        "msg": "{0} drops a jar lid onto {1} crossing {location_any}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0]
@@ -4480,7 +4870,7 @@
         "killer": [0]
       },
       {
-        "msg": "{0} brings {0_weapon} down on {1} beside {container_any}, ending their run on the spot.",
+        "msg": "{0} traps {1} beside {container_any} and finishes them with {0_weapon}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
@@ -4511,7 +4901,7 @@
         "sets": ["clearAlly:0:1"]
       },
       {
-        "msg": "{0} finally settles their long feud with {1}, driving them straight over the wire rack in {location_any}.",
+        "msg": "{0} finally settles their long feud with {1}, driving them straight over the wire rack near {location_any}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
@@ -4519,11 +4909,38 @@
         "sets": ["clearRival:0:1"]
       },
       {
-        "msg": "{0} swings {0_weapon} in one last clash with their rival {1} and leaves {1} flat beside {container_any}.",
+        "msg": "{0} turns {0_weapon} on their rival {1} in one last clash beside {container_any}.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
         "requires": "rivalsAndWeapon",
+        "sets": ["clearRival:0:1"]
+      },
+      {
+        "msg": "{0} finishes {1} with {weapon_cutting}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} shoves {1} off the top shelf.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} ends {1} with {0_weapon}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "requires": "hasWeapon"
+      },
+      {
+        "msg": "{0} settles the grudge, knocking {1} off the rack.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "requires": "rivals",
         "sets": ["clearRival:0:1"]
       },
       {
@@ -4584,7 +5001,7 @@
         "sets": ["rival:0:1"]
       },
       {
-        "msg": "{0} haggles with {creature_insect} behind {container_any}. The bug takes two crumbs and buzzes off.",
+        "msg": "{0} haggles with {creature_insect} behind {container_any}. The bug takes two crumbs and bolts.",
         "tributes": 1
       },
       {
@@ -4597,15 +5014,15 @@
         "tributes": 1
       },
       {
-        "msg": "{0} draws a mustard border around {creature_mold} and refuses to cross it.",
+        "msg": "{0} draws a mustard border around {creature_mold}.",
         "tributes": 1
       },
       {
-        "msg": "{0} finds a warm draft leaking from the back motor vent and thaws their boots out.",
+        "msg": "{0} thaws their boots in a warm vent draft.",
         "tributes": 1
       },
       {
-        "msg": "{0} tosses a bread crumb to {creature_insect} and earns a tiny buzzing escort across {location_any}.",
+        "msg": "{0} tosses a bread crumb to {creature_insect} and earns a tiny six-legged escort across {location_any}.",
         "tributes": 1
       },
       {
@@ -4618,15 +5035,15 @@
         "tributes": 1
       },
       {
-        "msg": "{0} catches their reflection in the shiny side of {container_any} and squares up before realizing who it is.",
+        "msg": "{0} catches their reflection in the shiny side of <<the pickle jar|the mustard jar|the mayo jar|the salsa jar>> and squares up before realizing who it is.",
         "tributes": 1
       },
       {
-        "msg": "{0} belts out a tiny war cry from atop the butter dish, and it echoes like a squeak.",
+        "msg": "{0} lets out a war cry. It echoes like a squeak.",
         "tributes": 1
       },
       {
-        "msg": "{0} rigs a snare in {location_any} using a pile of {food_good} as bait.",
+        "msg": "{0} rigs a snare near {location_any} using a pile of {food_good} as bait.",
         "tributes": 1
       },
       {
@@ -4702,7 +5119,7 @@
         "sets": ["weapon:0"]
       },
       {
-        "msg": "{0} sniffs a pile of {food_good}, shrugs, and stuffs it in their pack anyway.",
+        "msg": "{0} sniffs a pile of {food_bad}, shrugs, and stuffs it in their pack anyway.",
         "tributes": 1
       },
       {
@@ -4786,7 +5203,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} bends a foil yogurt lid into a shiny chestplate.",
+        "msg": "{0} hammers a foil lid into armor.",
         "tributes": 1
       },
       {
@@ -4814,7 +5231,7 @@
         "tributes": 1
       },
       {
-        "msg": "{0} practices their swing with {weapon_any} against a chunk of {food_neutral}.",
+        "msg": "{0} tests {weapon_any} against a pile of {food_neutral}.",
         "tributes": 1,
         "sets": ["weapon:0"]
       },
@@ -4829,7 +5246,7 @@
         "requires": "hasWeapon"
       },
       {
-        "msg": "{0} uses {0_weapon} to pry open {container_any} and pockets a stash of {food_good} inside.",
+        "msg": "{0} brandishes {0_weapon} to claim {container_any} and pockets a stash of {food_good} inside.",
         "tributes": 1,
         "requires": "hasWeapon"
       },
@@ -4851,7 +5268,7 @@
         "sets": ["rival:0:2"]
       },
       {
-        "msg": "{0} and {1} cross paths in {location_any}, trade insults over their old grudge, and both back away slowly.",
+        "msg": "{0} and {1} cross paths near {location_any}, trade insults over their old grudge, and both back away slowly.",
         "tributes": 2,
         "requires": "rivals"
       },
@@ -4872,10 +5289,72 @@
         "requires": "rivalsAndWeapon"
       },
       {
-        "msg": "{0} and {1} bury their old feud after dodging a falling jar together in {location_any}.",
+        "msg": "{0} and {1} bury their old feud after dodging a falling jar together near {location_any}.",
         "tributes": 2,
         "requires": "rivals",
         "sets": ["clearRival:0:1", "ally:0:1"]
+      },
+      {
+        "msg": "{0} sharpens a toothpick on a jar rim.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} claims the high ground on the milk jug.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} snacks on {food_good} behind {container_any}.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} sips {liquid_good} from a bottle cap.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} dodges a rolling grape by an inch.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} triggers the fridge light. Everyone freezes.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} finds a secret gap behind {container_any}.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} spots {creature_mold} and takes the long way.",
+        "tributes": 1
+      },
+      {
+        "msg": "{0} swipes {weapon_any} from {location_any}.",
+        "tributes": 1,
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} and {1} swap crumbs behind {container_any}.",
+        "tributes": 2,
+        "sets": ["ally:0:1"]
+      },
+      {
+        "msg": "{0} trips {1} over a celery string and laughs.",
+        "tributes": 2,
+        "sets": ["rival:0:1"]
+      },
+      {
+        "msg": "{0} shows off {0_weapon} from the butter dish.",
+        "tributes": 1,
+        "requires": "hasWeapon"
+      },
+      {
+        "msg": "{0} and {1} watch each other's backs near {location_any}.",
+        "tributes": 2,
+        "requires": "allies"
+      },
+      {
+        "msg": "{0} flips off their rival {1} from behind {container_any}.",
+        "tributes": 2,
+        "requires": "rivals"
       }
     ],
     "fatal": [
@@ -4911,7 +5390,7 @@
         "killer": null
       },
       {
-        "msg": "{0} gets flattened by a falling clump of {food_any} tumbling off the top shelf.",
+        "msg": "{0} is flattened by a pile of {food_any} off the top shelf.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -4923,7 +5402,7 @@
         "killer": null
       },
       {
-        "msg": "{0} steps straight into {hazard_cold} and freezes solid mid-step.",
+        "msg": "{0} freezes solid mid-step in {hazard_cold}.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -4972,7 +5451,7 @@
         "killer": [0]
       },
       {
-        "msg": "{0} gets flattened when a loose jar lid slides off the top shelf.",
+        "msg": "{0} is flattened by a sliding jar lid.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -4990,7 +5469,7 @@
         "killer": null
       },
       {
-        "msg": "{0} seals themselves inside a zip-top produce bag and runs out of air.",
+        "msg": "{0} seals themselves inside a zip-top bag.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -5020,13 +5499,13 @@
         "killer": null
       },
       {
-        "msg": "{0} gets skewered by a loose icicle dropping out of the freezer vent.",
+        "msg": "{0} is skewered by a falling icicle.",
         "tributes": 1,
         "killed": [0],
         "killer": null
       },
       {
-        "msg": "{0} wades into a thick smear of {liquid_neutral} and stays glued there for good.",
+        "msg": "{0} wades into a thick smear of <<mayonnaise|BBQ sauce|cranberry sauce|hoisin glaze|teriyaki glaze|melted cheese sauce>> and stays glued there for good.",
         "tributes": 1,
         "killed": [0],
         "killer": null
@@ -5039,7 +5518,7 @@
         "sets": ["weapon:0"]
       },
       {
-        "msg": "{0} steps around {container_any} right into {1}'s {weapon_piercing}.",
+        "msg": "{0} rounds {container_any} and walks straight into {1}, armed with {weapon_piercing}.",
         "tributes": 2,
         "killed": [0],
         "killer": [1],
@@ -5182,7 +5661,7 @@
         "requires": "hasWeapon"
       },
       {
-        "msg": "{0} throws {0_weapon} straight across {location_any}, nailing {1} before they reach cover.",
+        "msg": "{0} catches {1} in the open near {location_any} with {0_weapon}, dropping it in the scramble to escape.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
@@ -5206,7 +5685,7 @@
         "sets": ["clearAlly:0:1"]
       },
       {
-        "msg": "{0} breaks their alliance with {1} in {location_any}, driving {0_weapon} into {1}'s back.",
+        "msg": "{0} breaks their alliance with {1} near {location_any}, turning {0_weapon} on {1} without warning.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
@@ -5222,7 +5701,7 @@
         "sets": ["clearRival:0:1"]
       },
       {
-        "msg": "{0} ambushes their rival {1} in {location_any} with {0_weapon} and settles the grudge for good.",
+        "msg": "{0} ambushes their rival {1} near {location_any} with {0_weapon} and settles the grudge for good.",
         "tributes": 2,
         "killed": [1],
         "killer": [0],
@@ -5230,11 +5709,88 @@
         "sets": ["clearRival:0:1"]
       },
       {
-        "msg": "{0} and {1} team up to corner {2} in {location_any} and shove {2} straight into {hazard_cold}.",
+        "msg": "{0} and {1} team up to corner {2} near {location_any} and shove {2} straight into {hazard_cold}.",
         "tributes": 3,
         "killed": [2],
         "killer": [0, 1],
         "requires": "allies"
+      },
+      {
+        "msg": "{0} eats {food_bad} and immediately regrets it.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} drowns in a puddle of {liquid_bad}.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} is crushed by a falling avocado.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} slips on {hazard_slippery} and hits the drip tray.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} gets trapped under a butter dish.",
+        "tributes": 1,
+        "killed": [0],
+        "killer": null
+      },
+      {
+        "msg": "{0} catches {1} off guard with {weapon_blunt}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} snipes {1} across {location_any} with {weapon_projectile}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "sets": ["weapon:0"]
+      },
+      {
+        "msg": "{0} pushes {1} straight into {hazard_cold}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} drops a jar lid onto {1}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} torches {1} with {weapon_fire}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0]
+      },
+      {
+        "msg": "{0} eliminates {1} with {0_weapon}.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "requires": "hasWeapon"
+      },
+      {
+        "msg": "{0} ends their feud with {1} for good.",
+        "tributes": 2,
+        "killed": [1],
+        "killer": [0],
+        "requires": "rivals",
+        "sets": ["clearRival:0:1"]
       }
     ]
   }
