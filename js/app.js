@@ -171,37 +171,52 @@ function randomName() {
   );
 }
 
-const STORAGE_PREFIX =
-  (window.themeConfig && window.themeConfig.storagePrefix) || "game";
+function getStoragePrefix() {
+  return (window.themeConfig && window.themeConfig.storagePrefix) || "game";
+}
 
-let globalStats = JSON.parse(
-  localStorage.getItem(`${STORAGE_PREFIX}GlobalStats`) || "{}"
-);
-let globalColors = JSON.parse(
-  localStorage.getItem(`${STORAGE_PREFIX}GlobalColors`) || "{}"
-);
+let globalStats = {};
+let globalColors = {};
+
+function loadGlobalStorage() {
+  const prefix = getStoragePrefix();
+  globalStats = JSON.parse(
+    localStorage.getItem(`${prefix}GlobalStats`) || "{}"
+  );
+  globalColors = JSON.parse(
+    localStorage.getItem(`${prefix}GlobalColors`) || "{}"
+  );
+  window.globalStats = globalStats;
+  window.globalColors = globalColors;
+}
+
+loadGlobalStorage();
 
 function saveGlobalStats() {
+  globalStats = window.globalStats || {};
+  window.globalStats = globalStats;
   localStorage.setItem(
-    `${STORAGE_PREFIX}GlobalStats`,
+    `${getStoragePrefix()}GlobalStats`,
     JSON.stringify(globalStats)
   );
 }
 
 function saveGlobalColors() {
+  globalColors = window.globalColors || {};
+  window.globalColors = globalColors;
   localStorage.setItem(
-    `${STORAGE_PREFIX}GlobalColors`,
+    `${getStoragePrefix()}GlobalColors`,
     JSON.stringify(globalColors)
   );
 }
 
 function initGlobal(u) {
+  globalStats = window.globalStats || {};
+  window.globalStats = globalStats;
   if (!globalStats[u])
     globalStats[u] = { wins: 0, kills: 0, deaths: 0, totalDays: 0, maxDays: 0 };
 }
 
-window.globalStats = globalStats;
-window.globalColors = globalColors;
 window.saveGlobalStats = saveGlobalStats;
 window.saveGlobalColors = saveGlobalColors;
 window.initGlobal = initGlobal;
@@ -544,6 +559,7 @@ if (themeSelector) {
         try {
           await loadGameData(newTheme);
           currentTheme = newTheme;
+          loadGlobalStorage();
           if (
             deathEventsHeader &&
             window.themeConfig &&
@@ -824,7 +840,9 @@ window.updatePlayerCount = updatePlayerCount;
 function updateHeaderForGameState() {
   const isGameStarted = window.gameStarted === true;
 
+  const themeControlEl = document.getElementById("themeControl");
   const themeSelectorEl = document.getElementById("themeSelector");
+  const channelControlEl = document.getElementById("channelControl");
   const chInputEl = document.getElementById("channelInput");
   const btnConnectEl = document.getElementById("connectButton");
   const btnRestartEl = document.getElementById("restartButton");
@@ -845,7 +863,9 @@ function updateHeaderForGameState() {
     btnSettingsEl.style.display = "inline-block";
   }
 
-  if (themeSelectorEl) {
+  if (themeControlEl) {
+    themeControlEl.style.display = isGameStarted ? "none" : "inline-flex";
+  } else if (themeSelectorEl) {
     themeSelectorEl.style.display = isGameStarted ? "none" : "inline-block";
   }
 
@@ -865,7 +885,9 @@ function updateHeaderForGameState() {
     btnRestartEl.style.display = isGameStarted ? "inline-block" : "none";
   }
 
-  if (chInputEl) {
+  if (channelControlEl) {
+    channelControlEl.style.display = isGameStarted ? "none" : "inline-flex";
+  } else if (chInputEl) {
     chInputEl.style.display = isGameStarted ? "none" : "inline-block";
   }
   if (btnConnectEl) {

@@ -759,8 +759,11 @@ function addPlayer(u, c) {
   cont.className = "player";
   cont.dataset.username = u;
   const btn = document.createElement("button");
+  btn.type = "button";
   btn.className = "removeBtn";
-  btn.textContent = "x";
+  btn.innerHTML =
+    '<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  btn.setAttribute("aria-label", `Remove ${u}`);
   btn.addEventListener("click", () => {
     players.delete(u);
     cont.remove();
@@ -843,8 +846,11 @@ function addFakePlayer(u, c) {
   cont.className = "player";
   cont.dataset.username = u;
   const btn = document.createElement("button");
+  btn.type = "button";
   btn.className = "removeBtn";
-  btn.textContent = "x";
+  btn.innerHTML =
+    '<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  btn.setAttribute("aria-label", `Remove ${u}`);
   btn.addEventListener("click", () => {
     players.delete(u);
     cont.remove();

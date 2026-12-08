@@ -433,7 +433,7 @@
                 ]
             },
             {
-                "msg": "{0} fires {weapon_projectile} at {1}; it ricochets off {container_any} and nails {0} between the eyes.",
+                "msg": "{0} fires {weapon_projectile} at {1}. It ricochets off {container_any} and nails {0} between the eyes.",
                 "tributes": 2,
                 "killed": [
                     0
@@ -839,7 +839,7 @@
                 ]
             },
             {
-                "msg": "{0} catches {1} skimming {food_good} from their stash; {1} bolts before a punch lands.",
+                "msg": "{0} catches {1} skimming {food_good} from their stash, and {1} bolts before a punch lands.",
                 "tributes": 2,
                 "sets": [
                     "rival:0:1"
@@ -938,7 +938,7 @@
                 "requires": "hasWeapon"
             },
             {
-                "msg": "{0} flashes {0_weapon} at {1} across {location_any}; {1} backs off and yields the shelf.",
+                "msg": "{0} flashes {0_weapon} at {1} across {location_any}. {1} backs off and yields the shelf.",
                 "tributes": 2,
                 "requires": "hasWeapon",
                 "sets": [
@@ -975,7 +975,7 @@
                 "requires": "rivals"
             },
             {
-                "msg": "{0} lends {0_weapon} to {1} to pry open {container_any}; they split a stash of {food_good} inside.",
+                "msg": "{0} lends {0_weapon} to {1} to pry open {container_any}, and they split a stash of {food_good} inside.",
                 "tributes": 2,
                 "requires": "alliesAndWeapon"
             }
@@ -1008,7 +1008,7 @@
                 ]
             },
             {
-                "msg": "{0} and {1} brawl over {location_any}; {0} shoves {1} straight over the glass ledge.",
+                "msg": "{0} and {1} brawl over {location_any}. {0} shoves {1} straight over the glass ledge.",
                 "tributes": 2,
                 "killed": [
                     1
@@ -1095,7 +1095,7 @@
                 ]
             },
             {
-                "msg": "{0} skids on {hazard_slippery} mid-charge; {1} calmly finishes them with {weapon_cutting}.",
+                "msg": "{0} skids on {hazard_slippery} mid-charge, and {1} calmly finishes them with {weapon_cutting}.",
                 "tributes": 2,
                 "killed": [
                     0
@@ -1182,7 +1182,7 @@
                 "weight": 0.8
             },
             {
-                "msg": "{0} rigs a tipping pickle jar above {location_any}; {1} walks right under it.",
+                "msg": "{0} rigs a tipping pickle jar above {location_any}, and {1} walks right under it.",
                 "tributes": 2,
                 "killed": [
                     1
@@ -1533,7 +1533,7 @@
                 ]
             },
             {
-                "msg": "{0} bumps straight into {1} in the pitch black; both yelp and sprint in opposite directions.",
+                "msg": "{0} bumps straight into {1} in the pitch black. Both yelp and sprint in opposite directions.",
                 "tributes": 2
             },
             {
@@ -1668,7 +1668,7 @@
                 "killer": null
             },
             {
-                "msg": "{0} and {1} collide in the dark with weapons drawn; neither walks away.",
+                "msg": "{0} and {1} collide in the dark with weapons drawn. Neither walks away.",
                 "tributes": 2,
                 "killed": [
                     0,
@@ -1840,7 +1840,7 @@
                 ]
             },
             {
-                "msg": "{0} and {1} climb inside a half-closed Tupperware for warmth; the seal clicks shut before dawn.",
+                "msg": "{0} and {1} climb inside a half-closed Tupperware for warmth. The seal clicks shut before dawn.",
                 "tributes": 2,
                 "killed": [
                     0,
@@ -1947,7 +1947,7 @@
                     ]
                 },
                 {
-                    "msg": "{0} whips a spaghetti noodle across a gap like a rope; it snaps in half and slaps {0} in the face.",
+                    "msg": "{0} whips a spaghetti noodle across a gap like a rope. It snaps in half and slaps {0} in the face.",
                     "tributes": 1
                 },
                 {
@@ -2116,7 +2116,7 @@
                     ]
                 },
                 {
-                    "msg": "{0} and {1} brawl over the last meatball; {0} cracks {1} with {weapon_blunt} and keeps the meatball.",
+                    "msg": "{0} and {1} brawl over the last meatball. {0} cracks {1} with {weapon_blunt} and keeps the meatball.",
                     "tributes": 2,
                     "killed": [
                         1
@@ -2304,7 +2304,7 @@
                     "tributes": 1
                 },
                 {
-                    "msg": "{0} and {1} sprint for a fresh strawberry; {0} slides in first and boots {1} away.",
+                    "msg": "{0} and {1} sprint for a fresh strawberry. {0} slides in first and boots {1} away.",
                     "tributes": 2,
                     "sets": [
                         "rival:0:1"
@@ -3173,7 +3173,7 @@
                     "killer": null
                 },
                 {
-                    "msg": "{0} throws {1} headfirst into a deep bowl of {liquid_neutral}; {1} never comes back up.",
+                    "msg": "{0} throws {1} headfirst into a deep bowl of {liquid_neutral}. {1} never comes back up.",
                     "tributes": 2,
                     "killed": [
                         1
@@ -3183,7 +3183,7 @@
                     ]
                 },
                 {
-                    "msg": "{0} and {1} duel over the last slice of pecan pie; {0} finishes {1} with {weapon_cutting}.",
+                    "msg": "{0} and {1} duel over the last slice of pecan pie. {0} finishes {1} with {weapon_cutting}.",
                     "tributes": 2,
                     "killed": [
                         1
@@ -3254,7 +3254,7 @@
                     ]
                 },
                 {
-                    "msg": "{0}, {1}, {2}, and {3} climb into the cookie tin for crumbs; {0} slams the lid on the other three from outside.",
+                    "msg": "{0}, {1}, {2}, and {3} climb into the cookie tin for crumbs. {0} slams the lid on the other three from outside.",
                     "tributes": 4,
                     "killed": [
                         1,
@@ -4553,7 +4553,7 @@
                     "killer": null
                 },
                 {
-                    "msg": "{0} trips {1} into the open shelf glare; the hand notices immediately.",
+                    "msg": "{0} trips {1} into the open shelf glare, and the hand notices immediately.",
                     "tributes": 2,
                     "killed": [
                         1
@@ -4715,7 +4715,7 @@
                     "tributes": 1
                 },
                 {
-                    "msg": "{0} tosses a handful of {food_bad} into its path as tribute; the mass slurps it up and moves on.",
+                    "msg": "{0} tosses a handful of {food_bad} into its path as tribute. The mass slurps it up and moves on.",
                     "tributes": 1
                 },
                 {
@@ -4759,7 +4759,7 @@
                     ]
                 },
                 {
-                    "msg": "{0} tosses a whole garlic clove at the thing; it recoils and slithers back under the bottom rack.",
+                    "msg": "{0} tosses a whole garlic clove at the thing. It recoils and slithers back under the bottom rack.",
                     "tributes": 1
                 },
                 {
@@ -4858,7 +4858,7 @@
                     "killer": null
                 },
                 {
-                    "msg": "{0} tries waving a white napkin at the mass; it eats the napkin and {0} in one gulp.",
+                    "msg": "{0} tries waving a white napkin at the mass. It eats the napkin and {0} in one gulp.",
                     "tributes": 1,
                     "killed": [
                         0
@@ -4966,7 +4966,7 @@
                     "killer": null
                 },
                 {
-                    "msg": "{0} throws {weapon_explosive} at the blob; it bounces straight back into {0} and {1}.",
+                    "msg": "{0} throws {weapon_explosive} at the blob. It bounces straight back into {0} and {1}.",
                     "tributes": 2,
                     "killed": [
                         0,
@@ -5849,7 +5849,7 @@
                     ]
                 },
                 {
-                    "msg": "{0} and {1} push too deep behind the frozen turkeys; the cold claims them both.",
+                    "msg": "{0} and {1} push too deep behind the frozen turkeys, and the cold claims them both.",
                     "tributes": 2,
                     "killed": [
                         0,
@@ -6449,7 +6449,7 @@
                 ]
             },
             {
-                "msg": "{0} haggles with {creature_insect} behind {container_any}; the bug takes two crumbs and buzzes off.",
+                "msg": "{0} haggles with {creature_insect} behind {container_any}. The bug takes two crumbs and buzzes off.",
                 "tributes": 1
             },
             {
@@ -6491,7 +6491,7 @@
                 "tributes": 1
             },
             {
-                "msg": "{0} belts out a tiny war cry from atop the butter dish; it echoes like a squeak.",
+                "msg": "{0} belts out a tiny war cry from atop the butter dish, and it echoes like a squeak.",
                 "tributes": 1
             },
             {
@@ -6506,7 +6506,7 @@
                 ]
             },
             {
-                "msg": "{0} and {1} arm-wrestle on a bottle cap for a scoop of {food_good}; {0} takes it.",
+                "msg": "{0} and {1} arm-wrestle on a bottle cap for a scoop of {food_good}, and {0} takes it.",
                 "tributes": 2
             },
             {
@@ -6610,7 +6610,7 @@
                 ]
             },
             {
-                "msg": "{0} and {1} grab {weapon_any} at the exact same second; {0} keeps it while {1} takes a handful of {food_good}.",
+                "msg": "{0} and {1} grab {weapon_any} at the exact same second. {0} keeps it while {1} takes a handful of {food_good}.",
                 "tributes": 2,
                 "sets": [
                     "weapon:0",
@@ -6636,11 +6636,11 @@
                 ]
             },
             {
-                "msg": "{0} tries to trade stale crackers to {1} for {food_good}; {1} laughs and walks off.",
+                "msg": "{0} tries to trade stale crackers to {1} for {food_good}. {1} laughs and walks off.",
                 "tributes": 2
             },
             {
-                "msg": "{0} tells {1} a terrible joke behind {container_any}; {1} groans loud enough to rattle a jar lid.",
+                "msg": "{0} tells {1} a terrible joke behind {container_any}, and {1} groans loud enough to rattle a jar lid.",
                 "tributes": 2
             },
             {
@@ -6706,11 +6706,11 @@
                 "tributes": 1
             },
             {
-                "msg": "{0} tries to saddle a rolling grape; it shoots out from under them and bangs into the milk jug.",
+                "msg": "{0} tries to saddle a rolling grape. It shoots out from under them and bangs into the milk jug.",
                 "tributes": 1
             },
             {
-                "msg": "{0} tries to train {creature_insect} with breadcrumbs; the bug takes the crumb and leaves.",
+                "msg": "{0} tries to train {creature_insect} with breadcrumbs. The bug takes the crumb and leaves.",
                 "tributes": 1
             },
             {
@@ -6814,7 +6814,7 @@
                 "killer": null
             },
             {
-                "msg": "{0} laces {1}'s {food_good} with {liquid_bad}; {1} eats the whole pile before noticing the smell.",
+                "msg": "{0} laces {1}'s {food_good} with {liquid_bad}, and {1} eats the whole pile before noticing the smell.",
                 "tributes": 2,
                 "killed": [
                     1
@@ -6876,7 +6876,7 @@
                 "weight": 0.8
             },
             {
-                "msg": "{0} baits a bottle-cap deadfall with {food_good}; {1} walks straight under it.",
+                "msg": "{0} baits a bottle-cap deadfall with {food_good}, and {1} walks straight under it.",
                 "tributes": 2,
                 "killed": [
                     1
@@ -6886,7 +6886,7 @@
                 ]
             },
             {
-                "msg": "{0} rigs a rubber-band trap for {1}; it snaps early and slings {0} into {container_any}.",
+                "msg": "{0} rigs a rubber-band trap for {1}. It snaps early and slings {0} into {container_any}.",
                 "tributes": 2,
                 "killed": [
                     0
@@ -7048,7 +7048,7 @@
                 ]
             },
             {
-                "msg": "{0} whispers \"the door is opening\" behind {1}; {1} dives straight into {liquid_bad}.",
+                "msg": "{0} whispers \"the door is opening\" behind {1}, and {1} dives straight into {liquid_bad}.",
                 "tributes": 2,
                 "killed": [
                     1
@@ -7315,7 +7315,7 @@
                 ]
             },
             {
-                "msg": "{0} and their rival {1} finally collide on the top wire rack; {0} shoves {1} over the rail.",
+                "msg": "{0} and their rival {1} finally collide on the top wire rack. {0} shoves {1} over the rail.",
                 "tributes": 2,
                 "killed": [
                     1
