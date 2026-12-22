@@ -241,7 +241,6 @@ let daysSinceEvent = 0;
 let consecutiveNoDeaths = 0;
 let gameStarted = false;
 let currentPhaseType = null;
-let leaderboardSort = { key: null, asc: true };
 
 window.gameStarted = false;
 window.isConnected = isConnected;
@@ -262,7 +261,6 @@ window.stage = stage;
 window.daysSinceEvent = daysSinceEvent;
 window.consecutiveNoDeaths = consecutiveNoDeaths;
 window.currentPhaseType = currentPhaseType;
-window.leaderboardSort = leaderboardSort;
 
 const chInput = document.getElementById("channelInput");
 const btnConnect = document.getElementById("connectButton");
@@ -271,7 +269,6 @@ const btnStart = document.getElementById("startButton");
 const debugControls = document.getElementById("debugControls");
 const btnDebug = document.getElementById("debugButton");
 const debugPlayerCountInput = document.getElementById("debugPlayerCount");
-const btnLeaderboard = document.getElementById("leaderboardButton");
 const btnRestart = document.getElementById("restartButton");
 const btnSettings = document.getElementById("settingsButton");
 const settingsDropdown = document.getElementById("settingsDropdown");
@@ -283,10 +280,6 @@ const playersGrid = document.getElementById("playersGrid");
 const deathEventsHeader = document.getElementById("deathEventsHeader");
 const btnNewSame = document.getElementById("newGameSameButton");
 const btnNewAll = document.getElementById("newGameAllButton");
-const overlay = document.getElementById("leaderboardOverlay");
-const closeOverlay = document.getElementById("closeOverlay");
-const btnClearLeaderboard = document.getElementById("clearLeaderboardButton");
-const lbHeaders = document.querySelectorAll("#leaderboardTable th");
 const confirmOverlay = document.getElementById("confirmOverlay");
 const confirmModalMessage = document.getElementById("confirmModalMessage");
 const confirmCancelButton = document.getElementById("confirmCancelButton");
@@ -1248,10 +1241,12 @@ function addTestPlayers() {
       "#" +
         Math.floor(Math.random() * 0xffffff)
           .toString(16)
-          .padStart(6, "0")
+          .padStart(6, "0"),
+      { skipSave: true }
     );
     btnStart.disabled = false;
   }
+  saveGlobalColors();
   updatePlayerCount();
 }
 
@@ -1323,62 +1318,19 @@ btnProc.addEventListener("click", async () => {
     if (typeof window.revealAllUnrevealedEvents === "function") {
       window.revealAllUnrevealedEvents();
     }
-    if (
-      typeof window.renderLeaderboard === "function" &&
-      overlay.style.display === "flex"
-    ) {
-      window.renderLeaderboard();
+    if (typeof window.refreshLeaderboardIfOpen === "function") {
+      window.refreshLeaderboardIfOpen();
     }
     return;
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
   window.nextPhase();
 });
-btnLeaderboard.addEventListener("click", window.showLeaderboard);
 if (btnSettings) {
   btnSettings.addEventListener("click", (e) => {
     e.stopPropagation();
     toggleSettingsDropdown();
   });
 }
-function closeLeaderboard() {
-  overlay.style.display = "none";
-}
-
-closeOverlay.addEventListener("click", closeLeaderboard);
-overlay.addEventListener("click", (e) => {
-  if (e.target === overlay) {
-    closeLeaderboard();
-  }
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && overlay.style.display === "flex") {
-    closeLeaderboard();
-    btnLeaderboard.focus();
-  }
-});
-if (btnClearLeaderboard) {
-  btnClearLeaderboard.addEventListener("click", () => {
-    if (typeof window.clearLeaderboard === "function") {
-      window.clearLeaderboard();
-    }
-  });
-}
 btnNewSame.addEventListener("click", () => window.backToJoin(true));
 btnNewAll.addEventListener("click", () => window.backToJoin(false));
-
-lbHeaders.forEach((th) => {
-  th.addEventListener("click", () => {
-    const key = th.dataset.key;
-    if (leaderboardSort.key === key) {
-      leaderboardSort.asc = !leaderboardSort.asc;
-    } else {
-      leaderboardSort.key = key;
-      leaderboardSort.asc = key === "username";
-    }
-    window.leaderboardSort = leaderboardSort;
-    lbHeaders.forEach((h) => h.classList.remove("sort-asc", "sort-desc"));
-    th.classList.add(leaderboardSort.asc ? "sort-asc" : "sort-desc");
-    window.renderLeaderboard();
-  });
-});

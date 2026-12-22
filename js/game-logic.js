@@ -738,6 +738,7 @@ async function applyAndRenderMessages(msgs) {
   const eliminationOrder = window.eliminationOrder || [];
   const deathEventsLog = window.deathEventsLog || [];
   const eventLog = document.getElementById("eventLog");
+  let statsDirty = false;
 
   for (const m of msgs) {
     if (m.killed.length) {
@@ -781,15 +782,9 @@ async function applyAndRenderMessages(msgs) {
           globalStats[v.username].deaths++;
         }
       });
-      if (typeof window.saveGlobalStats === "function") {
-        window.saveGlobalStats();
-      }
-      if (typeof window.renderLeaderboard === "function") {
-        const leaderboardOverlay =
-          document.getElementById("leaderboardOverlay");
-        if (leaderboardOverlay && leaderboardOverlay.style.display === "flex") {
-          window.renderLeaderboard();
-        }
+      statsDirty = true;
+      if (typeof window.refreshLeaderboardIfOpen === "function") {
+        window.refreshLeaderboardIfOpen();
       }
     }
     if (m.hidden) {
@@ -1065,15 +1060,8 @@ async function applyAndRenderMessages(msgs) {
           if (typeof window.updateProceedButton === "function") {
             window.updateProceedButton();
           }
-          if (typeof window.renderLeaderboard === "function") {
-            const leaderboardOverlay =
-              document.getElementById("leaderboardOverlay");
-            if (
-              leaderboardOverlay &&
-              leaderboardOverlay.style.display === "flex"
-            ) {
-              window.renderLeaderboard();
-            }
+          if (typeof window.refreshLeaderboardIfOpen === "function") {
+            window.refreshLeaderboardIfOpen();
           }
           e.stopPropagation();
         }
@@ -1089,6 +1077,10 @@ async function applyAndRenderMessages(msgs) {
 
   if (typeof window.updateProceedButton === "function") {
     window.updateProceedButton();
+  }
+
+  if (statsDirty && typeof window.saveGlobalStats === "function") {
+    window.saveGlobalStats();
   }
 
   window.killedThisDay = killedThisDay;

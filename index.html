@@ -111,24 +111,34 @@
       <button class="startNewButton" id="newGameAllButton">Start new game</button>
     </div>
 
-    <div id="leaderboardOverlay">
+    <div id="leaderboardOverlay" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
       <div class="overlayContent">
-        <button id="closeOverlay">x</button>
-        <h2>Leaderboard</h2>
-        <table id="leaderboardTable">
-          <thead>
-            <tr>
-              <th data-key="username">Name</th>
-              <th data-key="wins">Wins</th>
-              <th data-key="kills">Kills</th>
-              <th data-key="deaths">Deaths</th>
-              <th data-key="maxDays">Max Days</th>
-              <th data-key="totalDays">Total Days</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-        <button id="clearLeaderboardButton">Clear Leaderboard</button>
+        <div class="leaderboard-header">
+          <h2 id="leaderboardTitle">Leaderboard</h2>
+          <button id="closeOverlay" type="button" aria-label="Close leaderboard">x</button>
+        </div>
+        <div class="leaderboard-toolbar">
+          <div id="leaderboardTabs" class="leaderboard-tabs" role="tablist" aria-label="Leaderboard view" hidden>
+            <button type="button" role="tab" class="leaderboard-tab active" data-mode="game" aria-selected="true">Current Game</button>
+            <button type="button" role="tab" class="leaderboard-tab" data-mode="alltime" aria-selected="false">All-Time</button>
+          </div>
+          <div class="leaderboard-search-wrap">
+            <input type="search" id="leaderboardSearch" placeholder="Filter by username..." aria-label="Filter players by username" autocomplete="off">
+            <span id="leaderboardCount" class="leaderboard-count" aria-live="polite"></span>
+          </div>
+        </div>
+        <div id="leaderboardGrid" class="leaderboard-grid mode-alltime" role="table" aria-labelledby="leaderboardTitle">
+          <div id="leaderboardHead" class="leaderboard-head" role="rowgroup"></div>
+          <div id="leaderboardViewport" class="leaderboard-viewport" role="rowgroup" tabindex="0">
+            <div id="leaderboardSpacer" class="leaderboard-spacer" role="none">
+              <div id="leaderboardRows" class="leaderboard-rows" role="none"></div>
+            </div>
+            <div id="leaderboardEmpty" class="leaderboard-empty" hidden></div>
+          </div>
+        </div>
+        <div class="leaderboard-footer">
+          <button id="clearLeaderboardButton" type="button">Clear Leaderboard</button>
+        </div>
       </div>
     </div>
 
@@ -149,6 +159,7 @@
   <script type="module" src="./js/theme-config.js"></script>
   <script type="module" src="./js/tooltip-manager.js"></script>
   <script type="module" src="./js/ui-helpers.js"></script>
+  <script type="module" src="./js/leaderboard.js"></script>
   <script type="module" src="./js/game-logic.js"></script>
   <script type="module" src="./js/app.js"></script>
 </body>
