@@ -171,37 +171,52 @@ function randomName() {
   );
 }
 
-const STORAGE_PREFIX =
-  (window.themeConfig && window.themeConfig.storagePrefix) || "game";
+function getStoragePrefix() {
+  return (window.themeConfig && window.themeConfig.storagePrefix) || "game";
+}
 
-let globalStats = JSON.parse(
-  localStorage.getItem(`${STORAGE_PREFIX}GlobalStats`) || "{}"
-);
-let globalColors = JSON.parse(
-  localStorage.getItem(`${STORAGE_PREFIX}GlobalColors`) || "{}"
-);
+let globalStats = {};
+let globalColors = {};
+
+function loadGlobalStorage() {
+  const prefix = getStoragePrefix();
+  globalStats = JSON.parse(
+    localStorage.getItem(`${prefix}GlobalStats`) || "{}"
+  );
+  globalColors = JSON.parse(
+    localStorage.getItem(`${prefix}GlobalColors`) || "{}"
+  );
+  window.globalStats = globalStats;
+  window.globalColors = globalColors;
+}
+
+loadGlobalStorage();
 
 function saveGlobalStats() {
+  globalStats = window.globalStats || {};
+  window.globalStats = globalStats;
   localStorage.setItem(
-    `${STORAGE_PREFIX}GlobalStats`,
+    `${getStoragePrefix()}GlobalStats`,
     JSON.stringify(globalStats)
   );
 }
 
 function saveGlobalColors() {
+  globalColors = window.globalColors || {};
+  window.globalColors = globalColors;
   localStorage.setItem(
-    `${STORAGE_PREFIX}GlobalColors`,
+    `${getStoragePrefix()}GlobalColors`,
     JSON.stringify(globalColors)
   );
 }
 
 function initGlobal(u) {
+  globalStats = window.globalStats || {};
+  window.globalStats = globalStats;
   if (!globalStats[u])
     globalStats[u] = { wins: 0, kills: 0, deaths: 0, totalDays: 0, maxDays: 0 };
 }
 
-window.globalStats = globalStats;
-window.globalColors = globalColors;
 window.saveGlobalStats = saveGlobalStats;
 window.saveGlobalColors = saveGlobalColors;
 window.initGlobal = initGlobal;
@@ -226,7 +241,6 @@ let daysSinceEvent = 0;
 let consecutiveNoDeaths = 0;
 let gameStarted = false;
 let currentPhaseType = null;
-let leaderboardSort = { key: null, asc: true };
 
 window.gameStarted = false;
 window.isConnected = isConnected;
@@ -247,7 +261,6 @@ window.stage = stage;
 window.daysSinceEvent = daysSinceEvent;
 window.consecutiveNoDeaths = consecutiveNoDeaths;
 window.currentPhaseType = currentPhaseType;
-window.leaderboardSort = leaderboardSort;
 
 const chInput = document.getElementById("channelInput");
 const btnConnect = document.getElementById("connectButton");
@@ -256,7 +269,6 @@ const btnStart = document.getElementById("startButton");
 const debugControls = document.getElementById("debugControls");
 const btnDebug = document.getElementById("debugButton");
 const debugPlayerCountInput = document.getElementById("debugPlayerCount");
-const btnLeaderboard = document.getElementById("leaderboardButton");
 const btnRestart = document.getElementById("restartButton");
 const btnSettings = document.getElementById("settingsButton");
 const settingsDropdown = document.getElementById("settingsDropdown");
@@ -268,10 +280,6 @@ const playersGrid = document.getElementById("playersGrid");
 const deathEventsHeader = document.getElementById("deathEventsHeader");
 const btnNewSame = document.getElementById("newGameSameButton");
 const btnNewAll = document.getElementById("newGameAllButton");
-const overlay = document.getElementById("leaderboardOverlay");
-const closeOverlay = document.getElementById("closeOverlay");
-const btnClearLeaderboard = document.getElementById("clearLeaderboardButton");
-const lbHeaders = document.querySelectorAll("#leaderboardTable th");
 const confirmOverlay = document.getElementById("confirmOverlay");
 const confirmModalMessage = document.getElementById("confirmModalMessage");
 const confirmCancelButton = document.getElementById("confirmCancelButton");
@@ -544,6 +552,7 @@ if (themeSelector) {
         try {
           await loadGameData(newTheme);
           currentTheme = newTheme;
+          loadGlobalStorage();
           if (
             deathEventsHeader &&
             window.themeConfig &&
@@ -824,7 +833,9 @@ window.updatePlayerCount = updatePlayerCount;
 function updateHeaderForGameState() {
   const isGameStarted = window.gameStarted === true;
 
+  const themeControlEl = document.getElementById("themeControl");
   const themeSelectorEl = document.getElementById("themeSelector");
+  const channelControlEl = document.getElementById("channelControl");
   const chInputEl = document.getElementById("channelInput");
   const btnConnectEl = document.getElementById("connectButton");
   const btnRestartEl = document.getElementById("restartButton");
@@ -845,7 +856,9 @@ function updateHeaderForGameState() {
     btnSettingsEl.style.display = "inline-block";
   }
 
-  if (themeSelectorEl) {
+  if (themeControlEl) {
+    themeControlEl.style.display = isGameStarted ? "none" : "inline-flex";
+  } else if (themeSelectorEl) {
     themeSelectorEl.style.display = isGameStarted ? "none" : "inline-block";
   }
 
@@ -865,7 +878,9 @@ function updateHeaderForGameState() {
     btnRestartEl.style.display = isGameStarted ? "inline-block" : "none";
   }
 
-  if (chInputEl) {
+  if (channelControlEl) {
+    channelControlEl.style.display = isGameStarted ? "none" : "inline-flex";
+  } else if (chInputEl) {
     chInputEl.style.display = isGameStarted ? "none" : "inline-block";
   }
   if (btnConnectEl) {
@@ -1150,9 +1165,12 @@ btnStart.addEventListener("click", () => {
         alive: true,
         kills: 0,
         revealedKills: 0,
+        weapon: null,
+        ally: null,
+        rival: null,
       };
     }
-    const nameEl = el.querySelector(".name");
+    const nameEl = el.querySelector(".name span") || el.querySelector(".name");
     const imgEl = el.querySelector("img");
     return {
       username: u,
@@ -1163,6 +1181,9 @@ btnStart.addEventListener("click", () => {
       alive: true,
       kills: 0,
       revealedKills: 0,
+      weapon: null,
+      ally: null,
+      rival: null,
     };
   });
   eliminationOrder = [];
@@ -1176,8 +1197,6 @@ btnStart.addEventListener("click", () => {
   revealedAlive = new Map();
   hiddenEventParticipants = new Set();
   currentPhaseType = null;
-  const usedFeastIndices = [];
-  const usedArenaIndices = [];
 
   window.participants = participants;
   window.eliminationOrder = eliminationOrder;
@@ -1191,8 +1210,7 @@ btnStart.addEventListener("click", () => {
   window.revealedAlive = revealedAlive;
   window.hiddenEventParticipants = hiddenEventParticipants;
   window.currentPhaseType = currentPhaseType;
-  window.usedFeastIndices = usedFeastIndices;
-  window.usedArenaIndices = usedArenaIndices;
+  window.initGameSessionState();
 
   playersGrid.style.display = "none";
   btnStart.style.display = "none";
@@ -1223,10 +1241,12 @@ function addTestPlayers() {
       "#" +
         Math.floor(Math.random() * 0xffffff)
           .toString(16)
-          .padStart(6, "0")
+          .padStart(6, "0"),
+      { skipSave: true }
     );
     btnStart.disabled = false;
   }
+  saveGlobalColors();
   updatePlayerCount();
 }
 
@@ -1290,60 +1310,27 @@ btnProc.addEventListener("click", async () => {
     const noun = n === 1 ? "event is" : "events are";
     const pronoun = n === 1 ? "it" : "them";
     const confirmed = await showConfirmModal(
-      `${n} ${noun} still unrevealed. Skip ${pronoun}?`
+      `${n} ${noun} still unrevealed. Reveal ${pronoun}?`
     );
     if (!confirmed) {
       return;
     }
+    if (typeof window.revealAllUnrevealedEvents === "function") {
+      window.revealAllUnrevealedEvents();
+    }
+    if (typeof window.refreshLeaderboardIfOpen === "function") {
+      window.refreshLeaderboardIfOpen();
+    }
+    return;
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
   window.nextPhase();
 });
-btnLeaderboard.addEventListener("click", window.showLeaderboard);
 if (btnSettings) {
   btnSettings.addEventListener("click", (e) => {
     e.stopPropagation();
     toggleSettingsDropdown();
   });
 }
-function closeLeaderboard() {
-  overlay.style.display = "none";
-}
-
-closeOverlay.addEventListener("click", closeLeaderboard);
-overlay.addEventListener("click", (e) => {
-  if (e.target === overlay) {
-    closeLeaderboard();
-  }
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && overlay.style.display === "flex") {
-    closeLeaderboard();
-    btnLeaderboard.focus();
-  }
-});
-if (btnClearLeaderboard) {
-  btnClearLeaderboard.addEventListener("click", () => {
-    if (typeof window.clearLeaderboard === "function") {
-      window.clearLeaderboard();
-    }
-  });
-}
 btnNewSame.addEventListener("click", () => window.backToJoin(true));
 btnNewAll.addEventListener("click", () => window.backToJoin(false));
-
-lbHeaders.forEach((th) => {
-  th.addEventListener("click", () => {
-    const key = th.dataset.key;
-    if (leaderboardSort.key === key) {
-      leaderboardSort.asc = !leaderboardSort.asc;
-    } else {
-      leaderboardSort.key = key;
-      leaderboardSort.asc = key === "username";
-    }
-    window.leaderboardSort = leaderboardSort;
-    lbHeaders.forEach((h) => h.classList.remove("sort-asc", "sort-desc"));
-    th.classList.add(leaderboardSort.asc ? "sort-asc" : "sort-desc");
-    window.renderLeaderboard();
-  });
-});

@@ -1598,13 +1598,13 @@
           "killed": [0]
         },
         {
-          "msg": "{0} and {1} investigate a suspicious crate; both die.",
+          "msg": "{0} and {1} investigate a suspicious crate, and both die.",
           "tributes": 2,
           "killer": null,
           "killed": [0, 1]
         },
         {
-          "msg": "{0} forces {1} to test a trap; {1} dies.",
+          "msg": "{0} forces {1} to test a trap, and {1} dies.",
           "tributes": 2,
           "killer": [0],
           "killed": [1]
@@ -1979,7 +1979,7 @@
           "killed": [0]
         },
         {
-          "msg": "{0}, {1}, and {2} all step on a damp floor when a nearby Ukko discharges - none survive.",
+          "msg": "{0}, {1}, and {2} all step on a damp floor when a nearby Ukko discharges, and none survive.",
           "tributes": 3,
           "killer": null,
           "killed": [0, 1, 2]

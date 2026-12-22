@@ -104,6 +104,26 @@
         "archetype": {
           "type": "string",
           "description": "Blueprint archetype this event was authored as (lowercase id from the archetype catalog)"
+        },
+        "requires": {
+          "type": "string",
+          "enum": [
+            "hasWeapon",
+            "targetWeapon",
+            "allies",
+            "rivals",
+            "alliesAndWeapon",
+            "rivalsAndWeapon"
+          ],
+          "description": "Optional runtime player-state condition required to select this event"
+        },
+        "sets": {
+          "type": "array",
+          "description": "Optional runtime player-state updates applied when this event fires (e.g. weapon:0, ally:0:1, rival:0:1, clearAlly:0:1, clearRival:0:1, clearWeapon:0, stealWeapon:0:1)",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:(?:weapon|clearWeapon):\\d+|(?:stealWeapon|ally|rival|clearAlly|clearRival):\\d+:\\d+)$"
+          }
         }
       },
       "additionalProperties": false
