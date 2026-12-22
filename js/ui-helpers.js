@@ -253,9 +253,23 @@ function updateProceedButton() {
   const hasUnrevealed = Boolean(
     document.querySelector("#eventLog .event:not(.revealed)")
   );
-  btnProc.textContent = hasUnrevealed
-    ? "Reveal All Events"
-    : "Proceed to Next Phase";
+  if (hasUnrevealed) {
+    btnProc.textContent = "Reveal All Events";
+    return;
+  }
+  const participants = window.participants || [];
+  if (window.gameStarted === true && participants.length > 0) {
+    const aliveCount = participants.filter((p) => p.alive).length;
+    if (aliveCount === 1) {
+      btnProc.textContent = "View Winner";
+      return;
+    }
+    if (aliveCount === 0) {
+      btnProc.textContent = "View Results";
+      return;
+    }
+  }
+  btnProc.textContent = "Proceed to Next Phase";
 }
 
 function showWinner() {
