@@ -1170,7 +1170,7 @@ btnStart.addEventListener("click", () => {
         rival: null,
       };
     }
-    const nameEl = el.querySelector(".name");
+    const nameEl = el.querySelector(".name span") || el.querySelector(".name");
     const imgEl = el.querySelector("img");
     return {
       username: u,

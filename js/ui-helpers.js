@@ -126,9 +126,6 @@ function validateColor(color) {
 }
 
 function getUserTooltipText(u, runKills, runDays) {
-  if (typeof window.initGlobal === "function") {
-    window.initGlobal(u);
-  }
   const displayName = getDisplayName(u);
   const globalStats = window.globalStats || {};
   const g = globalStats[u] || {

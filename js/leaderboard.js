@@ -520,10 +520,23 @@ function refreshLeaderboardIfOpen() {
   });
 }
 
+function refreshJoinedPlayerTooltips() {
+  if (typeof window.getUserTooltipText !== "function") return;
+  const playersGrid = document.getElementById("playersGrid");
+  if (!playersGrid) return;
+  playersGrid.querySelectorAll(".player").forEach((el) => {
+    const username = el.dataset.username;
+    const tooltipBox = el.querySelector(".tooltip-box");
+    if (username && tooltipBox) {
+      tooltipBox.textContent = window.getUserTooltipText(username, 0, 0);
+    }
+  });
+}
+
 function clearLeaderboard() {
   if (
     !confirm(
-      "Are you sure you want to clear all leaderboard data and restart the game? This action cannot be undone."
+      "Are you sure you want to clear all leaderboard data? This action cannot be undone."
     )
   ) {
     return;
@@ -537,10 +550,15 @@ function clearLeaderboard() {
   if (typeof window.saveGlobalColors === "function") {
     window.saveGlobalColors();
   }
-  closeLeaderboard();
-  if (typeof window.backToJoin === "function") {
-    window.backToJoin(false);
+  refreshJoinedPlayerTooltips();
+  searchQuery = "";
+  if (els.searchInput) {
+    els.searchInput.value = "";
   }
+  if (els.viewport) {
+    els.viewport.scrollTop = 0;
+  }
+  renderLeaderboard();
 }
 
 function initLeaderboard() {
